@@ -104,6 +104,60 @@
         "Style": "Trucker Jacket",
         "Closure": "Snap Button"
       }
+    },
+    {
+      "id": "jacket-4284",
+      "name": "Men's Varsity Stripe Knitted Track Jacket",
+      "category": "Jackets",
+      "price": 249,
+      "mrp": 1499,
+      "images": [
+        "https://advert.com.bd/demopos/uploads/img/1797170137_CSbm3tmeaZiHXQJl.png"
+      ],
+      "description": [
+        "Varsity stripe knitted track jacket with a bold red, white and black colour-block design and classic sporty look.",
+        "Soft premium knit fabric",
+        "Bold tri-colour block design",
+        "Sleeve stripe detail",
+        "Mock neck stand collar",
+        "Smooth full-zip front",
+        "Two side pockets",
+        "Ribbed cuffs and hem",
+        "Regular comfortable fit for jeans, joggers or chinos"
+      ],
+      "specs": {
+        "Colour": "Red, White and Black",
+        "Sizes": "M, L, XL, XXL, 3XL",
+        "Style": "Varsity Track Jacket",
+        "Closure": "Zipper"
+      }
+    },
+    {
+      "id": "jacket-4281",
+      "name": "Men's LuxeCraft Micro Pique Knit Heritage Jacket",
+      "category": "Jackets",
+      "price": 249,
+      "mrp": 1499,
+      "images": [
+        "https://advert.com.bd/demopos/uploads/img/1796475871_1DQ6hmVLeGyjxe0U.jpg"
+      ],
+      "description": [
+        "Refined heritage jacket in exclusive micro-textured pique knit with a sophisticated stand collar and signature stitching.",
+        "Micro pique knit texture",
+        "Refined heritage design",
+        "Sophisticated stand collar",
+        "Heritage check inner detailing",
+        "Full-length metallic zipper",
+        "Signature stitching details",
+        "Dual functional front pockets",
+        "Ribbed cuffs and waistband"
+      ],
+      "specs": {
+        "Colour": "Black",
+        "Sizes": "M, L, XL, XXL, 3XL",
+        "Style": "Heritage Jacket",
+        "Closure": "Zipper"
+      }
     }
   ],
   "footerLinks": [
