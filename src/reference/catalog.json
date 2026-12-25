@@ -415,6 +415,29 @@
         "Style": "High Neck Sweatshirt",
         "Closure": "Quarter Zip"
       }
+    },
+    {
+      "id": "jacket-3307",
+      "name": "Men's Designer-Style Sports Jacket",
+      "category": "Jackets",
+      "price": 249,
+      "mrp": 1499,
+      "images": [
+        "https://advert.com.bd/demopos/uploads/img/1770630769_3307.jpg"
+      ],
+      "description": [
+        "Designer-style sports jacket with clean lines and modern silhouette.",
+        "Clean modern design",
+        "Lightweight breathable fabric",
+        "Tailored comfortable fit",
+        "Casual and smart-casual style"
+      ],
+      "specs": {
+        "Colour": "Olive Green",
+        "Sizes": "M, L, XL, XXL",
+        "Style": "Sports Jacket",
+        "Closure": "Zip"
+      }
     }
   ],
   "footerLinks": [
