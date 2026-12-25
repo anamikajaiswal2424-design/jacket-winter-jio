@@ -185,6 +185,33 @@
         "Style": "Urban Explorer Jacket",
         "Closure": "Zipper"
       }
+    },
+    {
+      "id": "jacket-4273",
+      "name": "Men's Luxury Textured Snap-Button Jacket",
+      "category": "Jackets",
+      "price": 249,
+      "mrp": 1499,
+      "images": [
+        "https://advert.com.bd/demopos/uploads/img/1796737706_1qQNNF2JmkeCTXSs.png"
+      ],
+      "description": [
+        "Luxury textured jacket with a premium finish, classic spread collar and stylish metal snap-button design.",
+        "Premium textured fabric",
+        "Metal snap-button closure",
+        "Classic spread collar",
+        "Dual flap chest pockets",
+        "Functional side pockets",
+        "Structured trucker design",
+        "Refined stitching details",
+        "Versatile casual to semi-formal styling"
+      ],
+      "specs": {
+        "Colour": "Taupe Grey, Charcoal Grey",
+        "Sizes": "L, XL, XXL, 3XL, 4XL",
+        "Style": "Luxury Heritage Jacket",
+        "Closure": "Snap Button"
+      }
     }
   ],
   "footerLinks": [
