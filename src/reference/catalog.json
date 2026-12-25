@@ -806,6 +806,29 @@
         "Style": "Oversized Hoodie",
         "Closure": "Pullover"
       }
+    },
+    {
+      "id": "jacket-lion-hoodie",
+      "name": "Men's Lion Hoodie - Radium Design",
+      "category": "Jackets",
+      "price": 249,
+      "mrp": 1499,
+      "images": [
+        "https://egoisticstore.com/cdn/shop/files/library-E5F9E264-C98F-4E98-BDFB-E39EFEBD063E-L0-001.png?v=1794492246&width=800"
+      ],
+      "description": [
+        "Lion radium hoodie in black with glow-in-the-dark lion graphic.",
+        "Glow-in-the-dark radium effect",
+        "Large lion back graphic",
+        "Oversized streetwear fit",
+        "Kangaroo pocket"
+      ],
+      "specs": {
+        "Colour": "Black",
+        "Sizes": "M, L, XL, 2XL",
+        "Style": "Oversized Hoodie",
+        "Closure": "Pullover"
+      }
     }
   ],
   "footerLinks": [
