@@ -438,6 +438,29 @@
         "Style": "Sports Jacket",
         "Closure": "Zip"
       }
+    },
+    {
+      "id": "jacket-3305",
+      "name": "Men's Designer-Style Sports Jacket - Blue Grey",
+      "category": "Jackets",
+      "price": 249,
+      "mrp": 1499,
+      "images": [
+        "https://advert.com.bd/demopos/uploads/img/1770716548_3305.jpg"
+      ],
+      "description": [
+        "Designer-style sports jacket with clean lines and modern silhouette.",
+        "Clean modern design",
+        "Lightweight breathable fabric",
+        "Tailored comfortable fit",
+        "Casual and smart-casual style"
+      ],
+      "specs": {
+        "Colour": "Blue Grey",
+        "Sizes": "M, L, XL, XXL",
+        "Style": "Sports Jacket",
+        "Closure": "Zip"
+      }
     }
   ],
   "footerLinks": [
