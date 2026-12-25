@@ -1,0 +1,92 @@
+import { useEffect, useState } from 'react'
+import { PhonePeIcon, ScanQrIcon } from './PaymentIcons'
+import { trackPaymentInfo } from './paymentPixel'
+import { checkoutSteps, productsUrl, rupees } from './routes'
+
+const receiverName = 'Rahul Jitubhai'
+
+async function post(path, body) {
+  const response = await fetch('/api/' + path, {
+    method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body),
+  })
+  const data = await response.json()
+  if (!response.ok || !data.success) throw new Error(data.error || 'Please try again.')
+  return data
+}
+
+export default function Payment({ items, address, total, payment, onCreated }) {
+  const [method, setMethod] = useState(payment?.method ?? 'PhonePe')
+  const [busy, setBusy] = useState(false)
+  const [message, setMessage] = useState('')
+  const [receipt, setReceipt] = useState(null)
+  useEffect(() => {
+    if (!payment) return
+    let active = true
+    let timer
+    async function check() {
+      try {
+        const result = await post('verify-payment', { txnid: payment.txnid, paymentToken: payment.paymentToken })
+        if (!active) return
+        if (result.status === 'success') { setReceipt(result); return }
+        setMessage(result.error || 'Awaiting payment confirmation. If you have paid, keep this reference and do not pay again.')
+        if (result.code === 'ORDER_EXPIRED') return
+      } catch {
+        if (active) setMessage('Verification is temporarily unavailable. If paid, do not pay again.')
+      }
+      if (active) timer = setTimeout(check, 6000)
+    }
+    check()
+    return () => { active = false; clearTimeout(timer) }
+  }, [payment])
+
+  const [now, setNow] = useState(Date.now)
+  useEffect(() => {
+    if (!payment || receipt) return
+    const interval = setInterval(() => setNow(Date.now()), 1000)
+    return () => clearInterval(interval)
+  }, [payment, receipt])
+  const seconds = Math.max(0, Math.ceil(((payment?.expiresAt ?? now) - now) / 1000))
+
+  async function start() {
+    setBusy(true)
+    trackPaymentInfo(total)
+    setMessage('')
+    try {
+      const cart = items.map(({ id, quantity }) => ({ id, quantity }))
+      onCreated({ ...await post('initiate-payment', { address, cart }), method })
+    } catch (error) { setMessage(error.message) }
+    finally { setBusy(false) }
+  }
+
+  if (receipt) return <section className="checkout-card checkout-result" role="status">
+    <h2>Payment receipt</h2><p>Seller: {receiverName}</p><p>Paid {rupees.format(receipt.amount)}</p>
+    <p>UPI receiver: <strong>{receiverName}</strong></p>
+    <p>Order reference {receipt.txnid}</p>{receipt.utr && <p>UTR {receipt.utr}</p>}
+    <p>Delivery takes 4–7 days depending on your address. If the product arrives damaged, your full payment will be refunded within 7 days.</p>
+    <p>Seller support: <a href="mailto:jio-mart@support.in">jio-mart@support.in</a></p>
+    <a href={productsUrl}>Back to products</a>
+  </section>
+  return <section className="checkout-card">
+    <h2>Amount to pay: {rupees.format(payment?.amount ?? total)}</h2>
+    <p>UPI receiver: <strong>{receiverName}</strong></p>
+    <fieldset className="payment-picker" aria-label="Payment method">
+      <p className="payment-picker-heading">{payment ? <>Payment expires in <b>{Math.floor(seconds / 60)}min {seconds % 60}sec</b></> : 'Choose a payment method'}</p>
+      {['PhonePe', 'Paytm', 'Scan QR'].map(name => <label key={name} className="payment-option">
+        <input type="radio" name="payment-method" checked={method === name} onChange={() => setMethod(name)} />
+        {name === 'PhonePe' ? <PhonePeIcon /> : name === 'Paytm' ? <img width="40" height="40" style={{objectFit:'contain'}} src="/payment-icons/Paytm-Logo.png" alt="" /> : <ScanQrIcon />}
+        <strong>{name === 'Scan QR' ? name : 'Pay with ' + name}</strong>
+      </label>)}
+    </fieldset>
+    {payment ? <>
+      <p>Order reference <strong>{payment.txnid}</strong></p>
+      {seconds > 0 && <>
+        {method === 'Scan QR' ? <img width="200" height="200" src={payment.qrCodeUrl} alt={`Scan to pay ${receiverName} via UPI`} /> : <a className="checkout-next" href={method === 'PhonePe' ? payment.phonepeIntent : payment.paytmIntent}>Open {method}</a>}
+        <div className="checkout-actions"><a href={payment.upiUrl}>Other UPI</a></div>
+      </>}
+    </> : <div className="checkout-actions checkout-fixed-actions">
+      <a href={checkoutSteps[1].url}>Back</a>
+      <button className="checkout-next" disabled={busy} onClick={start}>{busy ? 'Preparing payment…' : 'Continue to UPI payment'}</button>
+    </div>}
+    {message && <p role="status">{message}</p>}
+  </section>
+}

@@ -1,0 +1,52 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "rewrites": [
+    {
+      "source": "/mart",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/mart/",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/mart/index.php",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/mart/product-details.php",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/mart/cart.php",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/mart/address.php",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/mart/order-summary.php",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/mart/payment.php",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/mart/service/:page",
+      "destination": "/index.html"
+    }
+  ],
+  "crons": [
+    {
+      "path": "/api/report-purchases",
+      "schedule": "* * * * *"
+    }
+  ],
+  "functions": {
+    "api/report-purchases.js": {
+      "maxDuration": 60
+    }
+  }
+}
