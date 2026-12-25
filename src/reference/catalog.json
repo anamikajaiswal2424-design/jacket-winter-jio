@@ -507,6 +507,29 @@
         "Style": "Croc Luxe Blazer",
         "Closure": "Button"
       }
+    },
+    {
+      "id": "jacket-milano-blazer",
+      "name": "Men's Milano Sovereign Leather Blazer",
+      "category": "Jackets",
+      "price": 249,
+      "mrp": 1499,
+      "images": [
+        "https://egoisticstore.com/cdn/shop/files/8657E1D9-37F4-4E2D-88FD-09498CA714F1.png?v=1796909918&width=800"
+      ],
+      "description": [
+        "Milano sovereign leather blazer with Italian tailoring and bold biker-inspired detailing.",
+        "Quilted shoulder panels",
+        "Stand collar with snap buttons",
+        "Asymmetric front closure",
+        "Chest zipper and flap pockets"
+      ],
+      "specs": {
+        "Colour": "Brown, Black",
+        "Sizes": "XS, S, M, L, XL, 2XL, 3XL, 4XL, 5XL",
+        "Style": "Leather Blazer",
+        "Closure": "Button"
+      }
     }
   ],
   "footerLinks": [
