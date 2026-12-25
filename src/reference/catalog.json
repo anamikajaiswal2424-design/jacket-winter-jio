@@ -668,6 +668,29 @@
         "Style": "Cafe Racer Bomber",
         "Closure": "Zipper"
       }
+    },
+    {
+      "id": "jacket-aviator-black",
+      "name": "Men's Aviator Black Jacket",
+      "category": "Jackets",
+      "price": 249,
+      "mrp": 1499,
+      "images": [
+        "https://egoisticstore.com/cdn/shop/files/577A4BD0-FACC-4A6A-BA81-A0EAD3D7664F.jpg?v=1775025533&width=800"
+      ],
+      "description": [
+        "Aviator black B3 flight jacket in deep-black grained leather with faux-fur lining.",
+        "Total black tonal finish",
+        "Warm faux-fur lining",
+        "Throat-latch buckles",
+        "Heavy-duty zippers"
+      ],
+      "specs": {
+        "Colour": "Black",
+        "Sizes": "XS, S, M, L, XL, 2XL, 3XL, 4XL, 5XL, 6XL, 7XL",
+        "Style": "Aviator B3",
+        "Closure": "Zipper"
+      }
     }
   ],
   "footerLinks": [
