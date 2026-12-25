@@ -292,6 +292,33 @@
         "Style": "Urban Velocity Jacket",
         "Closure": "Snap Button"
       }
+    },
+    {
+      "id": "jacket-4224",
+      "name": "Men's Stonewood Luxe Boxy Jacket - Premium Urban Winterwear",
+      "category": "Jackets",
+      "price": 249,
+      "mrp": 1499,
+      "images": [
+        "https://advert.com.bd/demopos/uploads/img/1796032616_qTjTvul2h1co4Eq4.png"
+      ],
+      "description": [
+        "Stonewood luxe boxy jacket with textured fabric, boxy silhouette and button closure.",
+        "Premium textured fabric",
+        "Contemporary boxy fit",
+        "Classic spread collar",
+        "Elegant front button closure",
+        "Dual front flap pockets",
+        "Smooth inner lining",
+        "Ribbed sleeve cuffs",
+        "Ribbed bottom hem"
+      ],
+      "specs": {
+        "Colour": "Black, Coffee",
+        "Sizes": "M, L, XL",
+        "Style": "Boxy Jacket",
+        "Closure": "Button"
+      }
     }
   ],
   "footerLinks": [
