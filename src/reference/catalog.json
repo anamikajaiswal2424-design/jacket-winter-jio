@@ -345,6 +345,30 @@
         "Style": "Puffer Jacket",
         "Closure": "Full Zip"
       }
+    },
+    {
+      "id": "jacket-4072",
+      "name": "Men's Arctic Edge Hooded Puffer Jacket - Bold Quilted Design",
+      "category": "Jackets",
+      "price": 249,
+      "mrp": 1499,
+      "images": [
+        "https://advert.com.bd/demopos/uploads/img/1793104662_8zZi5ZdjNGoa3K0i.png"
+      ],
+      "description": [
+        "Bold quilted hooded puffer jacket with padded construction for cozy winter warmth.",
+        "Bold quilted puffer design",
+        "Adjustable hood",
+        "Full-zip closure",
+        "Zippered side pockets",
+        "Elastic cuffs"
+      ],
+      "specs": {
+        "Colour": "Black, Blue",
+        "Sizes": "S, M, L, XL, XXL",
+        "Style": "Hooded Puffer Jacket",
+        "Closure": "Full Zip"
+      }
     }
   ],
   "footerLinks": [
