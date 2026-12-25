@@ -319,6 +319,34 @@
         "Style": "Boxy Jacket",
         "Closure": "Button"
       }
+    },
+    {
+      "id": "jacket-4183",
+      "name": "Men's Elite Signature Puffer Jacket - Luxury Quilted Full-Zip Winter Outerwear",
+      "category": "Jackets",
+      "price": 249,
+      "mrp": 1499,
+      "images": [
+        "https://advert.com.bd/demopos/uploads/img/1797749540_er7JJys033grYQXM.jpeg",
+        "https://advert.com.bd/demopos/uploads/img/1797749540_seWC2ogUCGQbbfTw.jpeg",
+        "https://advert.com.bd/demopos/uploads/img/1797749540_E5wBeVHZmGZ4AIdc.jpeg"
+      ],
+      "description": [
+        "Elite signature puffer jacket with premium quilted design and high-neck collar.",
+        "Premium quilted design",
+        "Luxury high-neck collar",
+        "Full-zip closure",
+        "Comfortable padded construction",
+        "Stylish color-block pattern",
+        "Functional side pockets",
+        "Elegant modern fit"
+      ],
+      "specs": {
+        "Colour": "Multiple Colour-Block Options",
+        "Sizes": "M, L, XL, XXL",
+        "Style": "Puffer Jacket",
+        "Closure": "Full Zip"
+      }
     }
   ],
   "footerLinks": [
