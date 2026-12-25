@@ -783,6 +783,29 @@
         "Style": "Leather Hoodie",
         "Closure": "Pullover"
       }
+    },
+    {
+      "id": "jacket-glow-goku",
+      "name": "Men's Glow Goku Hoodie",
+      "category": "Jackets",
+      "price": 249,
+      "mrp": 1499,
+      "images": [
+        "https://egoisticstore.com/cdn/shop/files/0D81D56B-AC6F-44D1-8594-2974E54195F6.png?v=1794491852&width=800"
+      ],
+      "description": [
+        "Glow goku oversized hoodie in midnight black with luminous graphic print.",
+        "Glow-in-the-dark graphic",
+        "Double-lined hood",
+        "Front kangaroo pocket",
+        "Heavyweight fabric"
+      ],
+      "specs": {
+        "Colour": "Midnight Black",
+        "Sizes": "M, L, XL, 2XL",
+        "Style": "Oversized Hoodie",
+        "Closure": "Pullover"
+      }
     }
   ],
   "footerLinks": [
