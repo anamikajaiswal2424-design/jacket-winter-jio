@@ -11,8 +11,8 @@ import { cartUrl, checkoutSteps, filterUrl, homeUrl, infoUrls, productDiscount, 
 const { products, footerLinks } = catalog
 const categories = [...new Set(products.map(({ category }) => category))]
 const banners = [
-  { title: 'Kitchen essentials', category: 'Cookware' },
-  { title: 'Fans & cooling', category: 'Fans & Cooling' },
+  { title: 'Winter jackets', category: 'Jackets' },
+  { title: 'New winter drop', category: 'Jackets' },
 ].map((banner) => ({
   ...banner,
   image: products.find(({ category }) => category === banner.category)?.images[0],
