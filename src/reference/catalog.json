@@ -737,6 +737,29 @@
         "Style": "Leather Hoodie",
         "Closure": "Pullover"
       }
+    },
+    {
+      "id": "jacket-caramel-hoodie",
+      "name": "Men's Caramel Dynasty Leather Hoodie",
+      "category": "Jackets",
+      "price": 249,
+      "mrp": 1499,
+      "images": [
+        "https://egoisticstore.com/cdn/shop/files/library-87F9BC00-FE0C-4635-8D6A-29A80FC4AA4F-L0-001.png?v=1798193328&width=800"
+      ],
+      "description": [
+        "Caramel dynasty leather hoodie in rich caramel brown textured finish.",
+        "Structured statement hood",
+        "Front kangaroo pocket",
+        "Oversized silhouette",
+        "Ribbed cuffs and waistband"
+      ],
+      "specs": {
+        "Colour": "Caramel Brown",
+        "Sizes": "XS, S, M, L, XL, 2XL, 3XL, 4XL, 5XL, 6XL",
+        "Style": "Leather Hoodie",
+        "Closure": "Pullover"
+      }
     }
   ],
   "footerLinks": [
