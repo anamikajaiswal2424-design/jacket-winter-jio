@@ -599,6 +599,29 @@
         "Style": "Croc Luxe Blazer",
         "Closure": "Button"
       }
+    },
+    {
+      "id": "jacket-dominion-black",
+      "name": "Men's Dominion Commander Black Jacket",
+      "category": "Jackets",
+      "price": 249,
+      "mrp": 1499,
+      "images": [
+        "https://egoisticstore.com/cdn/shop/files/A8EF646E-EAB0-4057-9120-2B145527AA65.jpg?v=1775069805&width=800"
+      ],
+      "description": [
+        "Dominion commander cafe racer bomber jacket in matte midnight black leather finish.",
+        "Dual-layer stand collar",
+        "Diagonal chest zips",
+        "Shoulder epaulets",
+        "Ribbed cuffs and waistband"
+      ],
+      "specs": {
+        "Colour": "Black",
+        "Sizes": "XS, S, M, L, XL, 2XL, 3XL, 4XL, 5XL, 6XL, 7XL",
+        "Style": "Cafe Racer Bomber",
+        "Closure": "Zipper"
+      }
     }
   ],
   "footerLinks": [
