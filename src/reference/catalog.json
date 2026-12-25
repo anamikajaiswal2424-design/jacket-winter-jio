@@ -691,6 +691,29 @@
         "Style": "Aviator B3",
         "Closure": "Zipper"
       }
+    },
+    {
+      "id": "jacket-kings-legacy",
+      "name": "Men's King's Legacy Croc Jacket",
+      "category": "Jackets",
+      "price": 249,
+      "mrp": 1499,
+      "images": [
+        "https://egoisticstore.com/cdn/shop/files/D7E7266F-759B-42B5-A309-C4B6FF02B954.png?v=1796120707&width=800"
+      ],
+      "description": [
+        "King's legacy jacket in cognac brown crocodile-embossed leather finish.",
+        "Premium croc-embossed texture",
+        "Wide pointed collar",
+        "Front metal zipper",
+        "Quilted inner lining"
+      ],
+      "specs": {
+        "Colour": "Cognac Brown / Black",
+        "Sizes": "XS, S, M, L, XL, 2XL, 3XL, 4XL, 5XL",
+        "Style": "Croc Jacket",
+        "Closure": "Zipper"
+      }
     }
   ],
   "footerLinks": [
