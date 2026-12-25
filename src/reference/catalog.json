@@ -265,6 +265,33 @@
         "Style": "Streetwear Bomber Jacket",
         "Closure": "Zipper"
       }
+    },
+    {
+      "id": "jacket-4222",
+      "name": "Men's Urban Velocity Jacket - Signature Dual Tone Collection",
+      "category": "Jackets",
+      "price": 249,
+      "mrp": 1499,
+      "images": [
+        "https://advert.com.bd/demopos/uploads/img/1797249072_yybyP3M4FmA5j3n0.jpeg"
+      ],
+      "description": [
+        "Urban velocity jacket with signature dual-tone design, contrast piping and stand collar.",
+        "Signature dual-tone styling",
+        "Contrast piping pocket design",
+        "Premium textured outer fabric",
+        "Structured high-neck collar",
+        "Dual vertical zipper pockets",
+        "Concealed front placket",
+        "Ribbed cuffs and waistband",
+        "Smooth inner lining"
+      ],
+      "specs": {
+        "Colour": "Black with Red Accents",
+        "Sizes": "M, L, XL, XXL",
+        "Style": "Urban Velocity Jacket",
+        "Closure": "Snap Button"
+      }
     }
   ],
   "footerLinks": [
