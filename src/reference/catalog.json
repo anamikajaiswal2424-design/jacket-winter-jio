@@ -645,6 +645,29 @@
         "Style": "Biker Jacket",
         "Closure": "Zipper"
       }
+    },
+    {
+      "id": "jacket-dominion-brown",
+      "name": "Men's Dominion Commander Jacket - Brown",
+      "category": "Jackets",
+      "price": 249,
+      "mrp": 1499,
+      "images": [
+        "https://egoisticstore.com/cdn/shop/files/13A4619F-408F-424D-B224-1696FEC7DA5A.jpg?v=1775069164&width=800"
+      ],
+      "description": [
+        "Dominion commander cafe racer bomber jacket in coffee-brown leather finish.",
+        "Dual-layer stand collar",
+        "Diagonal chest zips",
+        "Shoulder epaulets",
+        "Ribbed cuffs and waistband"
+      ],
+      "specs": {
+        "Colour": "Coffee Brown",
+        "Sizes": "XS, S, M, L, XL, 2XL, 3XL, 4XL, 5XL, 6XL, 7XL",
+        "Style": "Cafe Racer Bomber",
+        "Closure": "Zipper"
+      }
     }
   ],
   "footerLinks": [
