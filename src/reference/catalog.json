@@ -212,6 +212,33 @@
         "Style": "Luxury Heritage Jacket",
         "Closure": "Snap Button"
       }
+    },
+    {
+      "id": "jacket-4270",
+      "name": "Men's Abstract Patterned Urban Explorer Jacket",
+      "category": "Jackets",
+      "price": 249,
+      "mrp": 1499,
+      "images": [
+        "https://advert.com.bd/demopos/uploads/img/1797231447_3EO7Zxl6v4qI6K7x.png"
+      ],
+      "description": [
+        "Abstract patterned urban explorer jacket with a marble-inspired texture, stand collar and snap-button front.",
+        "Premium abstract pattern",
+        "Textured fabric finish",
+        "Stylish stand collar",
+        "Snap-button front closure",
+        "Dual zippered pockets",
+        "Elasticated sleeve cuffs",
+        "Adjustable drawstring hem",
+        "Structured panel stitching"
+      ],
+      "specs": {
+        "Colour": "Dark Brown",
+        "Sizes": "XL, XXL, 3XL",
+        "Style": "Urban Explorer Jacket",
+        "Closure": "Snap Button"
+      }
     }
   ],
   "footerLinks": [
