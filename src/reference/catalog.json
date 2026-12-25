@@ -461,6 +461,29 @@
         "Style": "Sports Jacket",
         "Closure": "Zip"
       }
+    },
+    {
+      "id": "jacket-safari-blazer",
+      "name": "Men's Vintage Distressed Leather Safari Blazer",
+      "category": "Jackets",
+      "price": 249,
+      "mrp": 1499,
+      "images": [
+        "https://egoisticstore.com/cdn/shop/files/F3773A93-EF17-49C2-AE30-F195151B65AB.png?v=1775541080&width=800"
+      ],
+      "description": [
+        "Vintage distressed leather safari blazer with structured tailoring and rugged utility style.",
+        "Premium distressed leather look",
+        "Notched lapel collar",
+        "Four-button front closure",
+        "Large safari flap pockets"
+      ],
+      "specs": {
+        "Colour": "Brown",
+        "Sizes": "XS, S, M, L, XL, 2XL, 3XL, 4XL, 5XL, 6XL, 7XL",
+        "Style": "Leather Safari Blazer",
+        "Closure": "Button"
+      }
     }
   ],
   "footerLinks": [
