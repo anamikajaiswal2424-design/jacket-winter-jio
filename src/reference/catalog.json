@@ -553,6 +553,29 @@
         "Style": "Suede Croc Blazer",
         "Closure": "Button"
       }
+    },
+    {
+      "id": "jacket-gentleman",
+      "name": "Men's The Gentleman Leather Blazer",
+      "category": "Jackets",
+      "price": 249,
+      "mrp": 1499,
+      "images": [
+        "https://egoisticstore.com/cdn/shop/files/18BEB567-988A-4BA3-9223-FEDEAC647D9D.png?v=1796362271&width=800"
+      ],
+      "description": [
+        "The Gentleman leather blazer in jet black with contrast white piping.",
+        "Smooth leather finish",
+        "White piping on lapels and pockets",
+        "Double-button front",
+        "Structured tailored fit"
+      ],
+      "specs": {
+        "Colour": "Jet Black",
+        "Sizes": "XS, S, M, L, XL, 2XL, 3XL, 4XL, 5XL",
+        "Style": "Leather Blazer",
+        "Closure": "Button"
+      }
     }
   ],
   "footerLinks": [
