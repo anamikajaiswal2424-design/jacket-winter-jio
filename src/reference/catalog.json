@@ -714,6 +714,29 @@
         "Style": "Croc Jacket",
         "Closure": "Zipper"
       }
+    },
+    {
+      "id": "jacket-titan-hoodie",
+      "name": "Men's Titan Hoodie Black Leather Jacket",
+      "category": "Jackets",
+      "price": 249,
+      "mrp": 1499,
+      "images": [
+        "https://egoisticstore.com/cdn/shop/files/AEF0DB5D-28CB-45F0-9D4B-700B6B1BF079.png?v=1774955555&width=800"
+      ],
+      "description": [
+        "Titan hoodie in black nappa leather finish with pullover design.",
+        "Adjustable drawstring hood",
+        "Front kangaroo pocket",
+        "Ribbed cuffs and hem",
+        "Soft smooth finish"
+      ],
+      "specs": {
+        "Colour": "Black",
+        "Sizes": "XS, S, M, L, XL, 2XL, 3XL, 4XL, 5XL, 6XL, 7XL",
+        "Style": "Leather Hoodie",
+        "Closure": "Pullover"
+      }
     }
   ],
   "footerLinks": [
