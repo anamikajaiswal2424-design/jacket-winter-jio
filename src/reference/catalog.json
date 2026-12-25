@@ -530,6 +530,29 @@
         "Style": "Leather Blazer",
         "Closure": "Button"
       }
+    },
+    {
+      "id": "jacket-monarch",
+      "name": "Men's AV Signature The Monarch Blazer",
+      "category": "Jackets",
+      "price": 249,
+      "mrp": 1499,
+      "images": [
+        "https://egoisticstore.com/cdn/shop/files/550BFBF7-1E0A-4A31-B059-D24EED1EC86E.png?v=1796567808&width=800"
+      ],
+      "description": [
+        "The Monarch blazer with camel suede body and black crocodile-textured leather detailing.",
+        "Camel suede finish",
+        "Black croc-textured sleeves and lapels",
+        "Wide statement lapels",
+        "Patch pockets"
+      ],
+      "specs": {
+        "Colour": "Camel / Black",
+        "Sizes": "XS, S, M, L, XL, 2XL, 3XL, 4XL",
+        "Style": "Suede Croc Blazer",
+        "Closure": "Button"
+      }
     }
   ],
   "footerLinks": [
