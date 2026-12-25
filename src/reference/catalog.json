@@ -369,6 +369,29 @@
         "Style": "Hooded Puffer Jacket",
         "Closure": "Full Zip"
       }
+    },
+    {
+      "id": "jacket-2548",
+      "name": "Men's High Neck Premium Sweatshirt",
+      "category": "Jackets",
+      "price": 249,
+      "mrp": 1499,
+      "images": [
+        "https://advert.com.bd/demopos/uploads/img/1736062409_2548.jpg"
+      ],
+      "description": [
+        "High neck premium sweatshirt in soft cotton-blend fabric for cozy warmth and style.",
+        "Premium cotton-blend fabric",
+        "Cozy high neck design",
+        "Relaxed fit",
+        "Versatile casual style"
+      ],
+      "specs": {
+        "Colour": "Dark Charcoal Grey",
+        "Sizes": "M",
+        "Style": "High Neck Sweatshirt",
+        "Closure": "Quarter Zip"
+      }
     }
   ],
   "footerLinks": [
