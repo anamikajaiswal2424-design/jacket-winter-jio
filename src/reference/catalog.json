@@ -484,6 +484,29 @@
         "Style": "Leather Safari Blazer",
         "Closure": "Button"
       }
+    },
+    {
+      "id": "jacket-obsidian-croc",
+      "name": "Men's Obsidian Croc Luxe Blazer",
+      "category": "Jackets",
+      "price": 249,
+      "mrp": 1499,
+      "images": [
+        "https://egoisticstore.com/cdn/shop/files/0F8BAF92-3BF3-4769-8C05-65979D597660.png?v=1775587313&width=800"
+      ],
+      "description": [
+        "Obsidian croc luxe blazer with bold crocodile-embossed texture and modern tailoring.",
+        "Premium croc-textured finish",
+        "Clean notch lapel",
+        "Tailored structured fit",
+        "Buttoned cuffs"
+      ],
+      "specs": {
+        "Colour": "Black",
+        "Sizes": "XS, S, M, L, XL, 2XL, 3XL, 4XL, 5XL, 6XL, 7XL",
+        "Style": "Croc Luxe Blazer",
+        "Closure": "Button"
+      }
     }
   ],
   "footerLinks": [
