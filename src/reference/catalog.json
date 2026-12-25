@@ -576,6 +576,29 @@
         "Style": "Leather Blazer",
         "Closure": "Button"
       }
+    },
+    {
+      "id": "jacket-croc-brown",
+      "name": "Men's Croc Luxe Blazer - Brown",
+      "category": "Jackets",
+      "price": 249,
+      "mrp": 1499,
+      "images": [
+        "https://egoisticstore.com/cdn/shop/files/6AB8A488-0182-4F2C-AA81-84F6E97FE6C2.png?v=1797518830&width=800"
+      ],
+      "description": [
+        "Croc luxe blazer in brown croc-textured leather with black front panels.",
+        "Premium croc-textured finish",
+        "Clean notch lapel",
+        "Tailored structured fit",
+        "Buttoned cuffs"
+      ],
+      "specs": {
+        "Colour": "Brown / Black",
+        "Sizes": "XS, S, M, L, XL, 2XL, 3XL, 4XL, 5XL, 6XL, 7XL",
+        "Style": "Croc Luxe Blazer",
+        "Closure": "Button"
+      }
     }
   ],
   "footerLinks": [
