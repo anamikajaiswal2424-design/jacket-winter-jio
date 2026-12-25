@@ -158,6 +158,33 @@
         "Style": "Heritage Jacket",
         "Closure": "Zipper"
       }
+    },
+    {
+      "id": "jacket-4276",
+      "name": "Men's Urban Explorer Contrast-Panel Jacket",
+      "category": "Jackets",
+      "price": 249,
+      "mrp": 1499,
+      "images": [
+        "https://advert.com.bd/demopos/uploads/img/1797320536_scPdBufirJDm6IDW.png"
+      ],
+      "description": [
+        "Urban explorer jacket with a distinctive waffle-knit texture, contrast chest panels and a stylish stand collar.",
+        "Premium waffle-knit texture",
+        "Contrast-panel design",
+        "Dual snap-button chest pockets",
+        "Ribbed stand collar",
+        "Full-length metallic-look zipper",
+        "Functional side pockets",
+        "Ribbed cuffs and hemline",
+        "Modern structured fit"
+      ],
+      "specs": {
+        "Colour": "Black",
+        "Sizes": "M, L, XL, XXL, 3XL",
+        "Style": "Urban Explorer Jacket",
+        "Closure": "Zipper"
+      }
     }
   ],
   "footerLinks": [
