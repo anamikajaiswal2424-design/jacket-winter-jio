@@ -760,6 +760,29 @@
         "Style": "Leather Hoodie",
         "Closure": "Pullover"
       }
+    },
+    {
+      "id": "jacket-bloodline-hoodie",
+      "name": "Men's Bloodline Leather Hoodie",
+      "category": "Jackets",
+      "price": 249,
+      "mrp": 1499,
+      "images": [
+        "https://egoisticstore.com/cdn/shop/files/0C001C6B-886B-45DB-A384-0D20715F9188.png?v=1798192781&width=800"
+      ],
+      "description": [
+        "Bloodline leather hoodie in deep cherry red textured finish.",
+        "Oversized statement hood",
+        "Front kangaroo pocket",
+        "Relaxed oversized silhouette",
+        "Ribbed cuffs and waistband"
+      ],
+      "specs": {
+        "Colour": "Deep Cherry Red",
+        "Sizes": "XS, S, M, L, XL, 2XL, 3XL, 4XL, 5XL, 6XL",
+        "Style": "Leather Hoodie",
+        "Closure": "Pullover"
+      }
     }
   ],
   "footerLinks": [
