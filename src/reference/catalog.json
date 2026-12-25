@@ -239,6 +239,32 @@
         "Style": "Urban Explorer Jacket",
         "Closure": "Snap Button"
       }
+    },
+    {
+      "id": "jacket-4263",
+      "name": "Men's Signature Script Embroidered Streetwear Jacket",
+      "category": "Jackets",
+      "price": 249,
+      "mrp": 1499,
+      "images": [
+        "https://advert.com.bd/demopos/uploads/img/1797228755_Vgv2pWk4GYdv1o81.png"
+      ],
+      "description": [
+        "Signature script embroidered streetwear jacket with a satin-like finish and classic bomber silhouette.",
+        "Premium satin-finish fabric",
+        "Signature script embroidery",
+        "Classic bomber design",
+        "Full-length zipper closure",
+        "Rib-knit collar, cuffs and waistband",
+        "Functional dual side pockets",
+        "Premium stitching and finishing"
+      ],
+      "specs": {
+        "Colour": "Black",
+        "Sizes": "S, M, L, XL, 2XL, 3XL, 4XL",
+        "Style": "Streetwear Bomber Jacket",
+        "Closure": "Zipper"
+      }
     }
   ],
   "footerLinks": [
