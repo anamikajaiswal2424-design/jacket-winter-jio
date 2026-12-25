@@ -78,6 +78,32 @@
         "Style": "Heritage Aviator Jacket",
         "Closure": "Zipper"
       }
+    },
+    {
+      "id": "jacket-4287",
+      "name": "Men's Signature Diagonal-Textured Trucker Jacket",
+      "category": "Jackets",
+      "price": 249,
+      "mrp": 1499,
+      "images": [
+        "https://advert.com.bd/demopos/uploads/img/1797256454_i1FI4IrcbnhrQxsX.png"
+      ],
+      "description": [
+        "Signature trucker jacket with a refined diagonal-textured fabric, classic spread collar, metallic snap buttons and functional four-pocket styling.",
+        "Signature diagonal fabric texture",
+        "Classic trucker silhouette",
+        "Premium metallic snap buttons",
+        "Functional four-pocket design",
+        "Classic spread collar",
+        "Snap-button sleeve cuffs",
+        "Sophisticated earthy brown tone"
+      ],
+      "specs": {
+        "Colour": "Earthy Brown",
+        "Sizes": "M, L, XL, XXL, 3XL",
+        "Style": "Trucker Jacket",
+        "Closure": "Snap Button"
+      }
     }
   ],
   "footerLinks": [
