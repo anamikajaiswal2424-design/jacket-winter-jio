@@ -622,6 +622,29 @@
         "Style": "Cafe Racer Bomber",
         "Closure": "Zipper"
       }
+    },
+    {
+      "id": "jacket-rockstar",
+      "name": "Men's Rockstar Biker Jacket",
+      "category": "Jackets",
+      "price": 249,
+      "mrp": 1499,
+      "images": [
+        "https://egoisticstore.com/cdn/shop/files/030995C6-C708-4E6F-B5E0-1C8CF67EF28F.png?v=1796759499&width=800"
+      ],
+      "description": [
+        "Rockstar biker jacket in cherry burgundy leather finish with gold hardware.",
+        "Quilted shoulder padding",
+        "Asymmetric biker collar",
+        "Twin chest zippers",
+        "Waist belt with gold buckle"
+      ],
+      "specs": {
+        "Colour": "Cherry Burgundy",
+        "Sizes": "XS, S, M, L, XL, 2XL, 3XL, 4XL, 5XL",
+        "Style": "Biker Jacket",
+        "Closure": "Zipper"
+      }
     }
   ],
   "footerLinks": [
