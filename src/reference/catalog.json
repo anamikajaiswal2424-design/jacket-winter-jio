@@ -392,6 +392,29 @@
         "Style": "High Neck Sweatshirt",
         "Closure": "Quarter Zip"
       }
+    },
+    {
+      "id": "jacket-3341",
+      "name": "Men's Premium Burberry SweatShirt",
+      "category": "Jackets",
+      "price": 249,
+      "mrp": 1499,
+      "images": [
+        "https://advert.com.bd/demopos/uploads/img/1766918030_3341.jpg"
+      ],
+      "description": [
+        "Premium high-neck sweatshirt with modern style and all-day comfort.",
+        "Modern high-neck design",
+        "Soft breathable fabric",
+        "Relaxed structured fit",
+        "Casual and smart-casual style"
+      ],
+      "specs": {
+        "Colour": "Black",
+        "Sizes": "M, L, XL",
+        "Style": "High Neck Sweatshirt",
+        "Closure": "Quarter Zip"
+      }
     }
   ],
   "footerLinks": [
