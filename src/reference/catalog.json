@@ -26,6 +26,58 @@
         "Style": "Vintage Utility Jacket",
         "Closure": "Snap Button"
       }
+    },
+    {
+      "id": "jacket-4292",
+      "name": "Men's Heritage Textured Dual-Pocket Aviator Jacket - Dark Navy",
+      "category": "Jackets",
+      "price": 249,
+      "mrp": 1499,
+      "images": [
+        "https://advert.com.bd/demopos/uploads/img/1797243333_mpDELjbqZIEAVKOW.png"
+      ],
+      "description": [
+        "Heritage-inspired aviator jacket with a vintage-textured finish, contrast striped rib-knit collar and dual flap chest pockets.",
+        "Premium vintage textured finish",
+        "Contrast striped rib-knit collar",
+        "Dual snap-button chest pockets",
+        "Full-length metal-look zipper",
+        "Functional side pockets",
+        "Ribbed cuffs and hem",
+        "Versatile winter styling for casual, streetwear and everyday looks"
+      ],
+      "specs": {
+        "Colour": "Dark Navy",
+        "Sizes": "M, L, XL, XXL, 3XL",
+        "Style": "Heritage Aviator Jacket",
+        "Closure": "Zipper"
+      }
+    },
+    {
+      "id": "jacket-4289",
+      "name": "Men's Heritage Textured Dual-Pocket Aviator Jacket - Brown",
+      "category": "Jackets",
+      "price": 249,
+      "mrp": 1499,
+      "images": [
+        "https://advert.com.bd/demopos/uploads/img/1797243240_k0N8laUNdLajTcQ8.png"
+      ],
+      "description": [
+        "Heritage-inspired aviator jacket with a vintage-textured finish, contrast striped rib-knit collar and dual flap chest pockets.",
+        "Premium vintage textured finish",
+        "Contrast striped rib-knit collar",
+        "Dual snap-button chest pockets",
+        "Full-length metal-look zipper",
+        "Functional side pockets",
+        "Ribbed cuffs and hem",
+        "Versatile winter styling for casual, streetwear and everyday looks"
+      ],
+      "specs": {
+        "Colour": "Brown",
+        "Sizes": "M, L, XL, XXL, 3XL",
+        "Style": "Heritage Aviator Jacket",
+        "Closure": "Zipper"
+      }
     }
   ],
   "footerLinks": [
