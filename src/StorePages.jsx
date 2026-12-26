@@ -3,6 +3,38 @@ import { Check, ChevronRight, RotateCcw, ShieldCheck, ShoppingCart, Star, Truck 
 import CatalogImage from './CatalogImage'
 import { homeUrl, productDiscount, productsUrl, productUrl, rupees } from './routes'
 
+const sampleSets = [
+  [
+    { name: 'Rahul Sharma', rating: 5, text: 'Really impressed with the quality. It looks exactly like the photo and feels premium. Totally satisfied with this purchase.', sample: true },
+    { name: 'Priya G', rating: 4, text: 'Product is exactly as shown in the pictures. Delivery was quick and packaging was super neat.', sample: true },
+    { name: 'Amit Kumar', rating: 5, text: 'Size chart dekh kar order kiya tha, fitting bilkul sahi aayi. Jacket warm hai aur look bhi premium hai.', sample: true },
+    { name: 'Sneha Patel', rating: 4, text: 'Quality price ke hisaab se bahut achhi hai. Colour photo jaisa hi hai, delivery time par ho gayi.', sample: true },
+    { name: 'Vikram Singh', rating: 5, text: 'Second time order kar raha hoon. Stitching aur zip quality dono solid hain, value for money.', sample: true },
+  ],
+  [
+    { name: 'Neha Verma', rating: 4, text: 'Sweater ke upar bhi fit comfortable hai. Sleeves thodi lambi hain.', sample: true },
+    { name: 'Arjun Rao', rating: 5, text: 'The pockets are deep enough for my phone and gloves. Handy for morning walks.', sample: true },
+    { name: 'Meera Shah', rating: 4, text: 'Jacket halki hai aur fold karke bag mein aasani se aa jaati hai.', sample: true },
+    { name: 'Kabir Joshi', rating: 5, text: 'The lining feels soft and the zip runs smoothly all the way up.', sample: true },
+    { name: 'Isha Gupta', rating: 5, text: 'Size guide se medium liya. Shoulders par fit ekdum sahi hai.', sample: true },
+  ],
+]
+
+function nextSampleSet() {
+  try {
+    const key = 'dailybasket.sampleReviewSet'
+    const previous = Number(window.sessionStorage.getItem(key) ?? -1)
+    const next = sampleSets[previous] ? (previous + 1) % sampleSets.length : 0
+    window.sessionStorage.setItem(key, String(next))
+    return sampleSets[next]
+  } catch {
+    return sampleSets[Math.floor(Math.random() * sampleSets.length)]
+  }
+}
+
+// Select once per page load so React re-renders keep the same reviews.
+const sampleReviews = nextSampleSet()
+
 function RelatedCartButton({ item, onAdd }) {
   const [feedback, setFeedback] = useState(null)
 
@@ -155,13 +187,7 @@ export function ProductPage({ product, related, onAdd, onAddRelated, onBuy }) {
           {(() => {
             const realReviews = Array.isArray(product.reviews) ? product.reviews : []
             const isSample = realReviews.length === 0
-            const reviews = isSample ? [
-              { name: 'Rahul Sharma', rating: 5, text: 'Really impressed with the quality. It looks exactly like the photo and feels premium. Totally satisfied with this purchase.', sample: true },
-              { name: 'Priya G', rating: 4, text: 'Product is exactly as shown in the pictures. Delivery was quick and packaging was super neat.', sample: true },
-              { name: 'Amit Kumar', rating: 5, text: 'Size chart dekh kar order kiya tha, fitting bilkul sahi aayi. Jacket warm hai aur look bhi premium hai.', sample: true },
-              { name: 'Sneha Patel', rating: 4, text: 'Quality price ke hisaab se bahut achhi hai. Colour photo jaisa hi hai, delivery time par ho gayi.', sample: true },
-              { name: 'Vikram Singh', rating: 5, text: 'Second time order kar raha hoon. Stitching aur zip quality dono solid hain, value for money.', sample: true },
-            ] : realReviews
+            const reviews = isSample ? sampleReviews : realReviews
             const average = reviews.length ? reviews.reduce((sum, review) => sum + review.rating, 0) / reviews.length : 0
             const labels = [[5,'Very Good'],[4,'Good'],[3,'Ok-Ok'],[2,'Bad'],[1,'Very Bad']]
             return (
