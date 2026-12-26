@@ -231,13 +231,13 @@ export function ProductPage({ product, related, onAdd, onAddRelated, onBuy }) {
                         </p>
                         <p>{review.text}</p>
                         {product.images.length > 0 && (
-                          <figure style={{ margin: '10px 0 0', width: 88 }}>
+                          <figure style={{ margin: '10px 0 0', width: 64 }}>
                             <CatalogImage
                               src={product.images[index % product.images.length]}
                               alt={product.name}
                               loading="lazy"
-                              width={88}
-                              height={104}
+                              width={64}
+                              height={76}
                               style={{ display: 'block', objectFit: 'contain', borderRadius: 8, border: '1px solid #e4e9f0' }}
                             />
                           </figure>
