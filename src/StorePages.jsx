@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Check, ChevronRight, ShoppingCart } from 'lucide-react'
+import { Check, ChevronRight, RotateCcw, ShieldCheck, ShoppingCart, Truck } from 'lucide-react'
 import CatalogImage from './CatalogImage'
 import { homeUrl, productDiscount, productsUrl, productUrl, rupees } from './routes'
 
@@ -117,9 +117,9 @@ export function ProductPage({ product, related, onAdd, onAddRelated, onBuy }) {
               </div>
             )}
             <ul className="pd-trust">
-              <li>🚚 Free Delivery · 4–7 din me delivery</li>
-              <li>🔒 Secure UPI Payment · PhonePe / Paytm / QR</li>
-              <li>↩️ Easy Returns · Damaged product par full refund</li>
+              <li><span className="pd-trust-icon"><Truck aria-hidden="true" /></span><strong>Free Delivery</strong><small>4–7 din me delivery</small></li>
+              <li><span className="pd-trust-icon"><ShieldCheck aria-hidden="true" /></span><strong>Secure UPI Payment</strong><small>PhonePe / Paytm / QR</small></li>
+              <li><span className="pd-trust-icon"><RotateCcw aria-hidden="true" /></span><strong>Easy Returns</strong><small>Damaged par full refund</small></li>
             </ul>
             <form className="pd-buy" onSubmit={(event) => { event.preventDefault(); onAdd(product.id, quantity, size) }}>
               <div className="pd-buy-price" aria-live="polite"><strong>{rupees.format(product.price * quantity)}</strong><del>{rupees.format(product.mrp * quantity)}</del></div>
