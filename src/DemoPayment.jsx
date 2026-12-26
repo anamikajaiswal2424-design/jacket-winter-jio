@@ -19,6 +19,7 @@ export default function Payment({ items, address, total, payment, onCreated }) {
   const [busy, setBusy] = useState(false)
   const [message, setMessage] = useState('')
   const [receipt, setReceipt] = useState(null)
+  const [modalClosed, setModalClosed] = useState(false)
   useEffect(() => {
     if (!payment) return
     let active = true
@@ -97,5 +98,20 @@ export default function Payment({ items, address, total, payment, onCreated }) {
       <button className="checkout-next" disabled={busy} onClick={start}>{busy ? 'Preparing payment…' : (method === 'Scan QR' ? 'Show QR' : 'Open ' + method) + ' · ' + rupees.format(total)}</button>
     </div>}
     {message && <p role="status">{message}</p>}
+
+    {payment && !receipt && !modalClosed && seconds > 0 && <div className="pay-modal-overlay" role="dialog" aria-modal="true" aria-label="Verifying your payment">
+      <div className="pay-modal">
+        <button className="pay-modal-close" aria-label="Close" onClick={() => setModalClosed(true)}>×</button>
+        <div className="pay-modal-ring"><div className="pay-modal-logo">{method === 'Paytm' ? 'paytm' : 'पे'}</div></div>
+        <h3>Verifying your payment</h3>
+        {method === 'Scan QR'
+          ? <><p>Scan the QR code to complete the <b>{rupees.format(payment.amount)}</b> payment. We'll auto-confirm in a few seconds.</p><img width="200" height="200" src={payment.qrCodeUrl} alt={`Scan to pay ${receiverName} via UPI`} /></>
+          : <><p>Complete the <b>{rupees.format(payment.amount)}</b> payment in <b>{method}</b>. We'll auto-confirm in a few seconds.</p>
+        <a className="pay-modal-open" href={method === 'PhonePe' ? payment.phonepeIntent : payment.paytmIntent}>Open {method} again</a></>}
+        <p className="pay-modal-note">Please keep this screen open while we verify with your bank.</p>
+        <p className="pay-modal-note">Already paid? Confirmation arrives in a few seconds.</p>
+        <p className="pay-modal-ref">Order reference {payment.txnid} · Expires in {Math.floor(seconds / 60)}min {seconds % 60}sec</p>
+      </div>
+    </div>}
   </section>
 }
