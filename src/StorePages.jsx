@@ -182,6 +182,27 @@ export function ProductPage({ product, related, onAdd, onAddRelated, onBuy }) {
             </details>
           </div>
         </section>
+        <section className="pd-related">
+          <div className="pd-related-head">
+            <h2>Similar Products</h2>
+            <a href={productsUrl}>View All <ChevronRight aria-hidden="true" /></a>
+          </div>
+          <div className="pd-related-track">
+            {related.map((item) => (
+              <article className="pd-card" key={item.id}>
+                <a className="pd-card-image" href={productUrl(item.id)}>
+                  <CatalogImage src={item.images[0]} alt={item.name} loading="lazy" />
+                  {item.mrp > item.price && <span className="pd-card-flag">{productDiscount(item)}% OFF</span>}
+                </a>
+                <div className="pd-card-body">
+                  <h3 className="pd-card-name"><a href={productUrl(item.id)}>{item.name}</a></h3>
+                  <div className="pd-card-price"><strong>{rupees.format(item.price)}</strong><del>{rupees.format(item.mrp)}</del></div>
+                  <RelatedCartButton item={item} onAdd={onAddRelated} />
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
         <section className="pd-reviews" aria-label="Ratings and reviews">
           {(() => {
             const realReviews = Array.isArray(product.reviews) ? product.reviews : []
@@ -255,27 +276,6 @@ export function ProductPage({ product, related, onAdd, onAddRelated, onBuy }) {
               </>
             )
           })()}
-        </section>
-        <section className="pd-related">
-          <div className="pd-related-head">
-            <h2>Similar Products</h2>
-            <a href={productsUrl}>View All <ChevronRight aria-hidden="true" /></a>
-          </div>
-          <div className="pd-related-track">
-            {related.map((item) => (
-              <article className="pd-card" key={item.id}>
-                <a className="pd-card-image" href={productUrl(item.id)}>
-                  <CatalogImage src={item.images[0]} alt={item.name} loading="lazy" />
-                  {item.mrp > item.price && <span className="pd-card-flag">{productDiscount(item)}% OFF</span>}
-                </a>
-                <div className="pd-card-body">
-                  <h3 className="pd-card-name"><a href={productUrl(item.id)}>{item.name}</a></h3>
-                  <div className="pd-card-price"><strong>{rupees.format(item.price)}</strong><del>{rupees.format(item.mrp)}</del></div>
-                  <RelatedCartButton item={item} onAdd={onAddRelated} />
-                </div>
-              </article>
-            ))}
-          </div>
         </section>
       </div>
     </div>
