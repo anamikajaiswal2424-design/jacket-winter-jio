@@ -1,7 +1,8 @@
-const pixelId = '1063264713385866'
+const pixelId = import.meta.env.VITE_META_PIXEL_ID
 let initialized = false
 
 export function trackPaymentInfo(value) {
+  if (!/^\d{10,20}$/.test(pixelId)) return
   if (!window.fbq) {
     function fbq(...args) {
       if (fbq.callMethod) fbq.callMethod(...args)

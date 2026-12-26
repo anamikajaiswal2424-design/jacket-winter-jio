@@ -7,6 +7,10 @@ const storefront = 'dailybasket-storefront'
 const digest = value => createHash('sha256').update(value).digest()
 
 async function report(order, orders) {
+  // Retry already verified payments without writing to the receipt stream again.
+  if (order.status === 'paid' && order.verifiedReceiptId != null && order.paymentEventTime > 0) {
+    return sendPurchase(order, orders)
+  }
   const payment = await settleCheckoutPayment(order, { loadOrders: async () => orders })
   if (payment.status !== 'success') return
   await sendPurchase(order, orders)
@@ -64,7 +68,7 @@ async function sweep(orders) {
       createdAt: { $gte: new Date(Date.now() - 7 * 86400000) },
       $or: [{ metaNextCheck: { $exists: false } }, { metaNextCheck: { $lte: now } }],
     }, { $set: { metaNextCheck: new Date(Date.now() + 120000) } }, {
-      sort: { metaNextCheck: 1, createdAt: 1 }, returnDocument: 'after', includeResultMetadata: false,
+      sort: { status: 1, metaNextCheck: 1, createdAt: 1 }, returnDocument: 'after', includeResultMetadata: false,
     })
     if (!order) break
     try { await report(order, orders) }
