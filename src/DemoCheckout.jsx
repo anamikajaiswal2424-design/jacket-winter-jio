@@ -172,11 +172,12 @@ export default function DemoCheckout({ products, step }) {
   function save(next, nextUrl) {
     if (!saveDemoCheckout(next)) {
       setStorageError(true)
-      return
+      return false
     }
     setStorageError(false)
     setDraft(next)
     if (nextUrl) window.location.assign(nextUrl)
+    return true
   }
 
   let content

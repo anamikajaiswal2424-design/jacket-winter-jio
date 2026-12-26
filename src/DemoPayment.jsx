@@ -49,14 +49,23 @@ export default function Payment({ items, address, total, payment, onCreated }) {
 
   async function start() {
     setBusy(true)
-    trackPaymentInfo(total)
     setMessage('')
     try {
       const cart = items.map(({ id, quantity, size }) => ({ id, quantity, size }))
-      onCreated({ ...await post('initiate-payment', { address, cart }), method })
+      const order = { ...await post('initiate-payment', { address, cart }), method }
+      if (!onCreated(order)) return
+      try { trackPaymentInfo(total) } catch { /* Analytics is optional. */ }
+      if (Number(order.amount) !== total || method === 'Scan QR') return
+      const intent = method === 'PhonePe' ? order.phonepeIntent : order.paytmIntent
+      const scheme = method === 'PhonePe' ? 'phonepe://' : 'paytmmp://'
+      if (intent?.startsWith(scheme)) window.location.assign(intent)
     } catch (error) { setMessage(error.message) }
     finally { setBusy(false) }
   }
+
+  useEffect(() => {
+    if (payment || message) document.getElementById('checkout-payment')?.scrollIntoView({ block: 'nearest' })
+  }, [payment, message])
 
   if (receipt) return <section className="checkout-card checkout-result" role="status">
     <h2>Payment receipt</h2><p>Seller: {receiverName}</p><p>Paid {rupees.format(receipt.amount)}</p>
@@ -66,13 +75,13 @@ export default function Payment({ items, address, total, payment, onCreated }) {
     <p>Seller support: <a href="mailto:jio-mart@support.in">jio-mart@support.in</a></p>
     <a href={productsUrl}>Back to products</a>
   </section>
-  return <section className="checkout-card">
+  return <section id="checkout-payment" className="checkout-card">
     <h2>Amount to pay: {rupees.format(payment?.amount ?? total)}</h2>
     <p>UPI receiver: <strong>{receiverName}</strong></p>
     <fieldset className="payment-picker" aria-label="Payment method">
       <p className="payment-picker-heading">{payment ? <>Payment expires in <b>{Math.floor(seconds / 60)}min {seconds % 60}sec</b></> : 'Choose a payment method'}</p>
       {['PhonePe', 'Paytm', 'Scan QR'].map(name => <label key={name} className="payment-option">
-        <input type="radio" name="payment-method" checked={method === name} onChange={() => setMethod(name)} />
+        <input type="radio" disabled={busy} name="payment-method" checked={method === name} onChange={() => setMethod(name)} />
         {name === 'PhonePe' ? <PhonePeIcon /> : name === 'Paytm' ? <img width="40" height="40" style={{objectFit:'contain'}} src="/payment-icons/Paytm-Logo.png" alt="" /> : <ScanQrIcon />}
         <strong>{name === 'Scan QR' ? name : 'Pay with ' + name}</strong>
       </label>)}
@@ -85,7 +94,7 @@ export default function Payment({ items, address, total, payment, onCreated }) {
       </>}
     </> : <div className="checkout-actions checkout-fixed-actions">
       <a href={checkoutSteps[0].url}>Back</a>
-      <button className="checkout-next" disabled={busy} onClick={start}>{busy ? 'Preparing payment…' : 'Continue to UPI payment'}</button>
+      <button className="checkout-next" disabled={busy} onClick={start}>{busy ? 'Preparing payment…' : (method === 'Scan QR' ? 'Show QR' : 'Open ' + method) + ' · ' + rupees.format(total)}</button>
     </div>}
     {message && <p role="status">{message}</p>}
   </section>
