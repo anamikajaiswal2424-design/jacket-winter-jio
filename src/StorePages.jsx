@@ -191,7 +191,8 @@ export function ProductPage({ product, related, onAdd, onAddRelated, onBuy }) {
             const labels = [[5,'Very Good'],[4,'Good'],[3,'Ok-Ok'],[2,'Bad'],[1,'Very Bad']]
             return (
               <>
-                <h2>{isSample && 'Example '}Ratings &amp; Reviews</h2>
+                <h2>Ratings &amp; Reviews</h2>
+                {isSample && <small style={{ display: 'block', marginBottom: 12 }}>These ratings and reviews are fictional.</small>}
                 <div className="pd-rating-top">
                   <div className="pd-rating-score">
                     <span className="pd-rating-badge">{reviews.length ? average.toFixed(1) : '0.0'} <Star aria-hidden="true" /></span>
@@ -229,6 +230,19 @@ export function ProductPage({ product, related, onAdd, onAddRelated, onBuy }) {
                           <strong>{labels.find(([rating]) => rating === review.rating)?.[1]}</strong>
                         </p>
                         <p>{review.text}</p>
+                        {product.images.length > 0 && (
+                          <figure style={{ margin: '10px 0 0', width: 88 }}>
+                            <CatalogImage
+                              src={product.images[index % product.images.length]}
+                              alt={product.name}
+                              loading="lazy"
+                              width={88}
+                              height={104}
+                              style={{ display: 'block', objectFit: 'contain', borderRadius: 8, border: '1px solid #e4e9f0' }}
+                            />
+                            <figcaption style={{ fontSize: 12, marginTop: 4 }}>Product photo</figcaption>
+                          </figure>
+                        )}
                         {review.size && <small className="pd-review-size">Size purchased: {review.size}</small>}
                       </li>
                     ))}
