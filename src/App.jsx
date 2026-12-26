@@ -1,6 +1,7 @@
 import { useEffect, useId, useRef, useState } from 'react'
 import { Apple, Bell, MapPin, Play, ShoppingCart, User, X } from 'lucide-react'
 import catalog from './reference/catalog.json'
+import bannerImage from './bannerImage'
 import CatalogImage from './CatalogImage'
 import DemoCheckout from './DemoCheckout'
 import { CartPage, ProductPage, UnavailablePage } from './StorePages'
@@ -11,12 +12,8 @@ import { cartUrl, checkoutSteps, filterUrl, homeUrl, infoUrls, productDiscount, 
 const { products, footerLinks } = catalog
 const categories = [...new Set(products.map(({ category }) => category))]
 const banners = [
-  { title: 'Winter jackets', category: 'Jackets' },
-  { title: 'New winter drop', category: 'Jackets' },
-].map((banner) => ({
-  ...banner,
-  image: products.find(({ category }) => category === banner.category)?.images[0],
-}))
+  { title: 'Winter Jackets', subtitle: 'Starting at just ₹249', badge: 'FREE DELIVERY', category: 'Jackets', image: bannerImage },
+]
 const sampleLocations = ['Mumbai', 'Delhi', 'Bengaluru', 'Kolkata']
 const cartStorageKey = 'storefront-demo-cart'
 const cartSizesStorageKey = 'storefront-demo-cart-sizes'
@@ -137,11 +134,13 @@ function Carousel() {
         onTouchEnd={finishSwipe}
       >
         <div className="banner-slides">
-          {banners.map(({ title, category, image }, index) => (
+          {banners.map(({ title, subtitle, badge, category, image }, index) => (
             <a key={category} href={filterUrl(category)} className={`banner-slide catalog-slide ${active === index ? 'active' : ''}`} aria-hidden={active !== index} tabIndex={active === index ? 0 : -1}>
-              <span className="catalog-slide-copy">
+              <span className="catalog-slide-copy hero-copy">
+                {badge && <em>{badge}</em>}
                 <strong>{title}</strong>
-                <span>View products <span aria-hidden="true">→</span></span>
+                {subtitle && <small>{subtitle}</small>}
+                <span className="hero-cta">Shop Now <span aria-hidden="true">→</span></span>
               </span>
               <CatalogImage src={image} alt="" />
             </a>
