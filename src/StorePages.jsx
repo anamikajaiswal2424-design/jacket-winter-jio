@@ -240,7 +240,6 @@ export function ProductPage({ product, related, onAdd, onAddRelated, onBuy }) {
                               height={104}
                               style={{ display: 'block', objectFit: 'contain', borderRadius: 8, border: '1px solid #e4e9f0' }}
                             />
-                            <figcaption style={{ fontSize: 12, marginTop: 4 }}>Product photo</figcaption>
                           </figure>
                         )}
                         {review.size && <small className="pd-review-size">Size purchased: {review.size}</small>}
