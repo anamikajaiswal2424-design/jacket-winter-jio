@@ -183,7 +183,6 @@ export function ProductPage({ product, related, onAdd, onAddRelated, onBuy }) {
           </div>
         </section>
         <section className="pd-reviews" aria-label="Ratings and reviews">
-          <h2>Ratings &amp; Reviews</h2>
           {(() => {
             const realReviews = Array.isArray(product.reviews) ? product.reviews : []
             const isSample = realReviews.length === 0
@@ -192,7 +191,7 @@ export function ProductPage({ product, related, onAdd, onAddRelated, onBuy }) {
             const labels = [[5,'Very Good'],[4,'Good'],[3,'Ok-Ok'],[2,'Bad'],[1,'Very Bad']]
             return (
               <>
-                {isSample && <p className="pd-sample-note">Demo reviews — design preview only</p>}
+                <h2>{isSample && 'Example '}Ratings &amp; Reviews</h2>
                 <div className="pd-rating-top">
                   <div className="pd-rating-score">
                     <span className="pd-rating-badge">{reviews.length ? average.toFixed(1) : '0.0'} <Star aria-hidden="true" /></span>
