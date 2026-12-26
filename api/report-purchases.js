@@ -17,7 +17,7 @@ async function report(order, orders) {
 }
 
 // Each minute's worker overlaps the next one briefly. The sweep covers gaps.
-export async function watchReceipts(db, orders, duration = 63000) {
+export async function watchReceipts(db, orders, duration = 70000) {
   const stream = db.collection('transactions').watch([
     { $match: {
       operationType: { $in: ['insert', 'replace', 'update'] },
@@ -26,9 +26,17 @@ export async function watchReceipts(db, orders, duration = 63000) {
       'updateDescription.updatedFields.verifiedAt': { $exists: false },
     } },
   ], { fullDocument: 'updateLookup', maxAwaitTimeMS: 1000 })
-  const timer = setTimeout(() => stream.close().catch(() => {}), duration)
+  const deadline = Date.now() + duration
+  let ready = false
   try {
-    for await (const change of stream) {
+    // Let the outstanding read finish before closing the cursor.
+    while (Date.now() < deadline && !stream.closed) {
+      const change = await stream.tryNext()
+      if (!ready) {
+        console.info('Receipt stream connected')
+        ready = true
+      }
+      if (!change) continue
       const receipt = change.fullDocument
       const txnid = String(receipt.comment || receipt.remark || '')
       if (!/^\d{5}$/.test(txnid)) continue
@@ -38,7 +46,6 @@ export async function watchReceipts(db, orders, duration = 63000) {
       } catch { console.error('Receipt will retry', txnid) }
     }
   } finally {
-    clearTimeout(timer)
     await stream.close()
   }
 }
@@ -53,7 +60,7 @@ export default async function handler(req, res) {
   const db = await mongoDb()
   const orders = db.collection('store_orders')
   await Promise.all([
-    watchReceipts(db, orders).catch(() => console.error('Receipt stream unavailable; using scheduled checks')),
+    watchReceipts(db, orders).catch(error => console.error('Receipt stream unavailable; using scheduled checks', error.name, error.code)),
     sweep(orders),
   ])
   return res.status(200).json({ success: true })
