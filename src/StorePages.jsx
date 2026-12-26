@@ -158,6 +158,9 @@ export function ProductPage({ product, related, onAdd, onAddRelated, onBuy }) {
             const reviews = isSample ? [
               { name: 'Rahul Sharma', rating: 5, text: 'Really impressed with the quality. It looks exactly like the photo and feels premium. Totally satisfied with this purchase.', sample: true },
               { name: 'Priya G', rating: 4, text: 'Product is exactly as shown in the pictures. Delivery was quick and packaging was super neat.', sample: true },
+              { name: 'Amit Kumar', rating: 5, text: 'Size chart dekh kar order kiya tha, fitting bilkul sahi aayi. Jacket warm hai aur look bhi premium hai.', sample: true },
+              { name: 'Sneha Patel', rating: 4, text: 'Quality price ke hisaab se bahut achhi hai. Colour photo jaisa hi hai, delivery time par ho gayi.', sample: true },
+              { name: 'Vikram Singh', rating: 5, text: 'Second time order kar raha hoon. Stitching aur zip quality dono solid hain, value for money.', sample: true },
             ] : realReviews
             const average = reviews.length ? reviews.reduce((sum, review) => sum + review.rating, 0) / reviews.length : 0
             const labels = [[5,'Very Good'],[4,'Good'],[3,'Ok-Ok'],[2,'Bad'],[1,'Very Bad']]
