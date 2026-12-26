@@ -4,7 +4,7 @@ import Payment from './DemoPayment'
 import { readDemoCheckout, saveDemoCheckout } from './demoSession'
 import { cartUrl, checkoutSteps, productsUrl, productUrl, rupees } from './routes'
 
-const [addressStep, summaryStep, paymentStep] = checkoutSteps
+const [addressStep, summaryStep] = checkoutSteps
 const sellerName = 'Rahul Jitubhai'
 
 const addressFields = [
@@ -30,13 +30,13 @@ function readDeliveryAddress(input) {
 }
 
 function CheckoutLayout({ step, children }) {
-  const isPayment = step.id === paymentStep.id
+  const isPayment = step.id !== addressStep.id
 
   return (
     <div className="checkout-page" data-checkout-step={step.id}>
       <nav className="checkout-progress" aria-label="Checkout steps">
-        <ol>
-          {checkoutSteps.map((item, index) => (
+        <ol style={{ gridTemplateColumns: '2fr 3fr' }}>
+          {[addressStep, summaryStep].map((item, index) => (
             <li key={item.id} aria-current={step.id === item.id ? 'step' : undefined}>
               <span aria-hidden="true">{index + 1}</span>{item.label}
             </li>
@@ -106,13 +106,13 @@ function AddressCard({ address, onSummary, backUrl }) {
       </fieldset>
       <div className="checkout-actions checkout-fixed-actions">
         <a href={backUrl}>Back</a>
-        <button type="submit" className="checkout-next">Continue to order summary</button>
+        <button type="submit" className="checkout-next">Continue to summary &amp; payment</button>
       </div>
     </form>
   )
 }
 
-function OrderSummary({ items, address, onPayment }) {
+function OrderSummary({ items, address }) {
   const itemCount = items.reduce((count, item) => count + item.quantity, 0)
   const subtotal = items.reduce((sum, item) => sum + item.price * item.quantity, 0)
 
@@ -148,10 +148,6 @@ function OrderSummary({ items, address, onPayment }) {
         <p>Delivery takes 4–7 days, depending on your delivery address.</p>
         <p>If your product arrives damaged, your full payment will be refunded within 7 days. Email <a href="mailto:jio-mart@support.in">jio-mart@support.in</a>.</p>
       </section>
-      <div className="checkout-actions checkout-fixed-actions">
-        <a href={addressStep.url}>Back</a>
-        <button type="button" className="checkout-next" onClick={onPayment}>Continue to payment</button>
-      </div>
     </>
   )
 }
@@ -194,20 +190,19 @@ export default function DemoCheckout({ products, step }) {
     }} />
   } else if (!address) {
     content = <CheckoutNotice link={addressStep.url} label="Enter delivery address">Enter your delivery details to continue.</CheckoutNotice>
-  } else if (step.id === summaryStep.id) {
-    content = <OrderSummary items={items} address={address} onPayment={() => {
-      save({ ...draft, reviewed: true }, paymentStep.url)
-    }} />
-  } else if (!draft.reviewed) {
-    content = <CheckoutNotice link={summaryStep.url} label="Review order summary">Review your order summary before opening payment.</CheckoutNotice>
   } else {
     const total = items.reduce((sum, item) => sum + item.price * item.quantity, 0)
-    content = <Payment total={total} items={items} address={address} payment={draft.payment}
-      onCreated={(payment) => save({ ...draft, payment })} />
+    content = (
+      <>
+        <OrderSummary items={items} address={address} />
+        <Payment total={total} items={items} address={address} payment={draft.payment}
+          onCreated={(payment) => save({ ...draft, reviewed: true, payment })} />
+      </>
+    )
   }
 
   return (
-    <CheckoutLayout step={step}>
+    <CheckoutLayout step={step.id === addressStep.id ? addressStep : summaryStep}>
       {content}
       {storageError && <p role="alert" className="checkout-note">Checkout could not save this step. Allow browser session storage and try again.</p>}
     </CheckoutLayout>

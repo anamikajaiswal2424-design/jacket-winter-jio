@@ -5,8 +5,8 @@ export const productPath = '/mart/product-details.php'
 export const productUrl = (id) => `${productPath}?id=${id}`
 export const checkoutSteps = [
   { id: 'address', label: 'Address', title: 'Delivery address', url: '/mart/address.php' },
-  { id: 'summary', label: 'Summary', title: 'Order summary', url: '/mart/order-summary.php' },
-  { id: 'payment', label: 'Payment', title: 'Payment', url: '/mart/payment.php' },
+  { id: 'summary', label: 'Summary & Payment', title: 'Order Summary & Payment', url: '/mart/order-summary.php' },
+  { id: 'payment', label: 'Payment', title: 'Order Summary & Payment', url: '/mart/payment.php' },
 ]
 
 export function filterUrl(label) {

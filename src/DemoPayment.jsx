@@ -84,7 +84,7 @@ export default function Payment({ items, address, total, payment, onCreated }) {
         <div className="checkout-actions"><a href={payment.upiUrl}>Other UPI</a></div>
       </>}
     </> : <div className="checkout-actions checkout-fixed-actions">
-      <a href={checkoutSteps[1].url}>Back</a>
+      <a href={checkoutSteps[0].url}>Back</a>
       <button className="checkout-next" disabled={busy} onClick={start}>{busy ? 'Preparing payment…' : 'Continue to UPI payment'}</button>
     </div>}
     {message && <p role="status">{message}</p>}
