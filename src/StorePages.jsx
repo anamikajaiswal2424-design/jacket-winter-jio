@@ -192,7 +192,7 @@ export function ProductPage({ product, related, onAdd, onAddRelated, onBuy }) {
             const labels = [[5,'Very Good'],[4,'Good'],[3,'Ok-Ok'],[2,'Bad'],[1,'Very Bad']]
             return (
               <>
-                {isSample && <p className="pd-sample-note">Sample reviews — design preview only</p>}
+                {isSample && <p className="pd-sample-note">Demo reviews — design preview only</p>}
                 <div className="pd-rating-top">
                   <div className="pd-rating-score">
                     <span className="pd-rating-badge">{reviews.length ? average.toFixed(1) : '0.0'} <Star aria-hidden="true" /></span>
@@ -221,7 +221,7 @@ export function ProductPage({ product, related, onAdd, onAddRelated, onBuy }) {
                           <span className="pd-review-avatar">{String(review.name ?? 'C').trim().split(/\s+/).map((part) => part.charAt(0)).slice(0,2).join('').toUpperCase()}</span>
                           <div>
                             <strong>{review.name}</strong>
-                            {review.sample ? <small className="pd-sample-tag">SAMPLE</small> : review.verified && <small className="pd-verified">✓ Verified Purchase</small>}
+                            {!review.sample && review.verified && <small className="pd-verified">✓ Verified Purchase</small>}
                           </div>
                           {review.date && <small className="pd-review-date">{review.date}</small>}
                         </div>
