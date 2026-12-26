@@ -683,3 +683,19 @@ button {
 .pay-modal-note{font-size:14px!important}
 .pay-modal-ref{font-size:13px!important;color:#8b93a9!important;margin-bottom:0!important}
 .pay-modal img{background:#fff;border-radius:12px;padding:8px;margin-bottom:16px}
+
+/* Modal mobile sizing */
+@media (max-width:560px){
+.pay-modal-overlay{padding:14px;align-items:center}
+.pay-modal{max-width:100%;border-radius:20px;padding:26px 20px 20px;max-height:92dvh;overflow-y:auto}
+.pay-modal-close{width:34px;height:34px;font-size:20px;top:12px;right:12px}
+.pay-modal-ring{width:96px;height:96px;margin-bottom:16px}
+.pay-modal-logo{width:84px;height:84px}
+.pay-modal-logo::before{width:48px;height:48px;border-radius:12px;font-size:26px}
+.pay-modal h3{font-size:21px;line-height:1.25;margin-bottom:9px}
+.pay-modal p{font-size:14px;line-height:1.5;margin-bottom:12px}
+.pay-modal-open{font-size:15.5px;padding:14px;border-radius:11px;margin-bottom:14px}
+.pay-modal-note{font-size:13px!important;margin-bottom:9px!important}
+.pay-modal-ref{font-size:12px!important}
+.pay-modal img{width:170px;height:170px}
+}
