@@ -19,6 +19,7 @@ const banners = [
 }))
 const sampleLocations = ['Mumbai', 'Delhi', 'Bengaluru', 'Kolkata']
 const cartStorageKey = 'storefront-demo-cart'
+const cartSizesStorageKey = 'storefront-demo-cart-sizes'
 const locationStorageKey = 'storefront-demo-location'
 
 function readCart() {
@@ -31,6 +32,18 @@ function readCart() {
   } catch {
     return {}
   }
+}
+
+function readCartSizes() {
+  try {
+    const saved = JSON.parse(readSession(cartSizesStorageKey))
+    return saved && typeof saved === 'object' && !Array.isArray(saved) ? saved : {}
+  } catch { return {} }
+}
+
+function defaultSize(product) {
+  const sizes = String(product?.specs?.Sizes ?? '').split(',').map((size) => size.trim()).filter(Boolean)
+  return sizes.includes('M') ? 'M' : sizes[0]
 }
 
 function Header({ cartCount, location, onOpen }) {
@@ -247,6 +260,7 @@ export default function App() {
   const [panel, setPanel] = useState(null)
   const [location, setLocation] = useState(() => readSession(locationStorageKey) ?? 'Select Location')
   const [cart, setCart] = useState(readCart)
+  const [cartSizes, setCartSizes] = useState(readCartSizes)
   const { pathname, search: urlSearch } = window.location
   const parameters = new URLSearchParams(urlSearch)
   const query = parameters.get('search') ?? ''
@@ -297,13 +311,20 @@ export default function App() {
     return true
   }
 
-  function addToCart(id, count) {
+  function rememberSize(id, size) {
+    if (!size) return
+    const next = { ...cartSizes, [id]: size }
+    if (writeSession(cartSizesStorageKey, JSON.stringify(next))) setCartSizes(next)
+  }
+
+  function addToCart(id, count, size) {
+    rememberSize(id, size)
     changeQuantity(id, count)
     window.location.assign(cartUrl)
   }
 
-  function startCheckout(source, quantities) {
-    if (!saveDemoCheckout({ source, quantities })) {
+  function startCheckout(source, quantities, sizes = cartSizes) {
+    if (!saveDemoCheckout({ source, quantities, sizes })) {
       setPanel({ kind: 'checkout-error' })
       return
     }
@@ -340,8 +361,8 @@ export default function App() {
     <>
       <Header cartCount={cartCount} location={location} onOpen={setPanel} />
       <main>
-        {product && <ProductPage key={product.id} product={product} related={similar} onAdd={addToCart} onAddRelated={(id) => changeQuantity(id, 1)} onBuy={(id, quantity) => startCheckout('product', { [id]: quantity })} />}
-        {isCart && <CartPage items={cartItems} cart={cart} count={cartCount} onQuantity={changeQuantity} onCheckout={() => startCheckout('cart', cart)} />}
+        {product && <ProductPage key={product.id} product={product} related={similar} onAdd={addToCart} onAddRelated={(id) => { rememberSize(id, defaultSize(products.find((item) => item.id === id))); return changeQuantity(id, 1) }} onBuy={(id, quantity, size) => startCheckout('product', { [id]: quantity }, { [id]: size })} />}
+        {isCart && <CartPage items={cartItems} cart={cart} sizes={cartSizes} count={cartCount} onQuantity={changeQuantity} onCheckout={() => startCheckout('cart', cart)} />}
         {checkoutStep && <DemoCheckout step={checkoutStep} products={products} />}
         {policy && <PolicyPage title={infoTitle} policy={policy} />}
         {!isHome && !product && !isCart && !policy && !checkoutStep && (

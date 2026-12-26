@@ -36,7 +36,11 @@ function RelatedCartButton({ item, onAdd }) {
   )
 }
 
+const sizeChart = [['XS','34'],['S','36'],['M','38'],['L','40'],['XL','42'],['2XL','44'],['XXL','44'],['3XL','46'],['4XL','48'],['5XL','50'],['6XL','52'],['7XL','54']]
+
 export function ProductPage({ product, related, onAdd, onAddRelated, onBuy }) {
+  const sizes = String(product.specs?.Sizes ?? '').split(',').map((size) => size.trim()).filter(Boolean)
+  const [size, setSize] = useState(() => sizes.includes('M') ? 'M' : sizes[0])
   const [quantity, setQuantity] = useState(1)
   const [selectedImage, setSelectedImage] = useState(0)
   const price = rupees.format(product.price)
@@ -88,7 +92,36 @@ export function ProductPage({ product, related, onAdd, onAddRelated, onBuy }) {
               {product.mrp > product.price && <span className="pd-save">{rupees.format(product.mrp - product.price)} OFF</span>}
              
             </div>
-            <form className="pd-buy" onSubmit={(event) => { event.preventDefault(); onAdd(product.id, quantity) }}>
+            {sizes.length > 0 && (
+              <div className="pd-size-block">
+                <div className="pd-size-head"><strong>Select Size</strong>{size && <span>Size: {size}</span>}</div>
+                <div className="pd-size-options" role="radiogroup" aria-label="Select size">
+                  {sizes.map((option) => (
+                    <button type="button" key={option} role="radio" aria-checked={size === option}
+                      className={size === option ? 'pd-size-option pd-size-selected' : 'pd-size-option'}
+                      onClick={() => setSize(option)}>{option}</button>
+                  ))}
+                </div>
+                <details className="pd-size-chart">
+                  <summary>Size Chart</summary>
+                  <table>
+                    <thead><tr><th>Size</th><th>Chest (inches)</th></tr></thead>
+                    <tbody>
+                      {sizeChart.filter(([label]) => sizes.includes(label)).map(([label, chest]) => (
+                        <tr key={label}><td>{label}</td><td>{chest}</td></tr>
+                      ))}
+                    </tbody>
+                  </table>
+                  <p>Fit thoda loose chahiye to ek size bada lein.</p>
+                </details>
+              </div>
+            )}
+            <ul className="pd-trust">
+              <li>🚚 Free Delivery · 4–7 din me delivery</li>
+              <li>🔒 Secure UPI Payment · PhonePe / Paytm / QR</li>
+              <li>↩️ Easy Returns · Damaged product par full refund</li>
+            </ul>
+            <form className="pd-buy" onSubmit={(event) => { event.preventDefault(); onAdd(product.id, quantity, size) }}>
               <div className="pd-buy-price" aria-live="polite"><strong>{rupees.format(product.price * quantity)}</strong><del>{rupees.format(product.mrp * quantity)}</del></div>
               <div className="pd-qty">
                 <label htmlFor="product-quantity">Qty</label>
@@ -100,7 +133,7 @@ export function ProductPage({ product, related, onAdd, onAddRelated, onBuy }) {
               </div>
               <div className="pd-buy-actions">
                 <button className="pd-add pd-add-secondary" type="submit">Add to Cart</button>
-                <button className="pd-add" type="button" onClick={() => onBuy(product.id, quantity)}>Buy now</button>
+                <button className="pd-add" type="button" onClick={() => onBuy(product.id, quantity, size)}>Buy now</button>
               </div>
             </form>
             <details className="pd-section" open>
@@ -143,7 +176,7 @@ export function ProductPage({ product, related, onAdd, onAddRelated, onBuy }) {
   )
 }
 
-export function CartPage({ items, cart, count, onQuantity, onCheckout }) {
+export function CartPage({ items, cart, sizes = {}, count, onQuantity, onCheckout }) {
   const total = items.reduce((sum, { id, price }) => sum + price * cart[id], 0)
 
   return (
@@ -174,6 +207,7 @@ export function CartPage({ items, cart, count, onQuantity, onCheckout }) {
                     <div className="modern-cart-item-info">
                       <h3><a href={productUrl(product.id)}>{product.name}</a></h3>
                       <div className="cart-item-prices"><strong>{rupees.format(product.price)}</strong> <del>{rupees.format(product.mrp)}</del></div>
+                      {sizes[product.id] && <div className="cart-item-size">Size: {sizes[product.id]}</div>}
                       <button className="modern-remove-link" onClick={() => onQuantity(product.id, -cart[product.id])}>Remove</button>
                     </div>
                     <div className="modern-cart-item-right">

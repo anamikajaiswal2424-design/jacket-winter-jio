@@ -52,7 +52,7 @@ export default function Payment({ items, address, total, payment, onCreated }) {
     trackPaymentInfo(total)
     setMessage('')
     try {
-      const cart = items.map(({ id, quantity }) => ({ id, quantity }))
+      const cart = items.map(({ id, quantity, size }) => ({ id, quantity, size }))
       onCreated({ ...await post('initiate-payment', { address, cart }), method })
     } catch (error) { setMessage(error.message) }
     finally { setBusy(false) }

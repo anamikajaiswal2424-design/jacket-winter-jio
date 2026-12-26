@@ -134,7 +134,7 @@ function OrderSummary({ items, address, onPayment }) {
               <CatalogImage src={item.images[0]} alt="" />
               <div>
                 <a href={productUrl(item.id)}>{item.name}</a>
-                <small>{rupees.format(item.price)} × {item.quantity}</small>
+                <small>{rupees.format(item.price)} × {item.quantity}{item.size ? ` · Size: ${item.size}` : ''}</small>
               </div>
               <strong>{rupees.format(item.price * item.quantity)}</strong>
             </li>
@@ -162,7 +162,7 @@ export default function DemoCheckout({ products, step }) {
   const address = readDeliveryAddress(draft?.address)
   const items = products.flatMap((product) => {
     const quantity = draft?.quantities[product.id]
-    return Number.isInteger(quantity) && quantity > 0 && quantity <= 100 ? [{ ...product, quantity }] : []
+    return Number.isInteger(quantity) && quantity > 0 && quantity <= 100 ? [{ ...product, quantity, size: draft?.sizes?.[product.id] }] : []
   })
 
   useEffect(() => {
