@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Check, ChevronRight, RotateCcw, ShieldCheck, ShoppingCart, Truck } from 'lucide-react'
+import { Check, ChevronRight, RotateCcw, ShieldCheck, ShoppingCart, Star, Truck } from 'lucide-react'
 import CatalogImage from './CatalogImage'
 import { homeUrl, productDiscount, productsUrl, productUrl, rupees } from './routes'
 
@@ -149,6 +149,37 @@ export function ProductPage({ product, related, onAdd, onAddRelated, onBuy }) {
               </dl>
             </details>
           </div>
+        </section>
+        <section className="pd-reviews" aria-label="Customer reviews">
+          <h2>Customer Reviews</h2>
+          {Array.isArray(product.reviews) && product.reviews.length > 0 ? (
+            <>
+              <p className="pd-reviews-summary">
+                <strong>{(product.reviews.reduce((sum, review) => sum + review.rating, 0) / product.reviews.length).toFixed(1)}</strong>
+                <span className="pd-stars" aria-hidden="true">{[1,2,3,4,5].map((star) => <Star key={star} className={star <= Math.round(product.reviews.reduce((sum, review) => sum + review.rating, 0) / product.reviews.length) ? 'pd-star-filled' : ''} />)}</span>
+                {product.reviews.length} review{product.reviews.length > 1 ? 's' : ''}
+              </p>
+              <ul className="pd-review-list">
+                {product.reviews.map((review, index) => (
+                  <li key={index}>
+                    <div className="pd-review-head">
+                      <span className="pd-review-avatar">{String(review.name ?? 'C').trim().charAt(0).toUpperCase()}</span>
+                      <div><strong>{review.name}</strong>{review.city && <small>{review.city}</small>}</div>
+                      <span className="pd-stars" aria-label={`${review.rating} out of 5 stars`}>{[1,2,3,4,5].map((star) => <Star key={star} className={star <= review.rating ? 'pd-star-filled' : ''} />)}</span>
+                    </div>
+                    <p>{review.text}</p>
+                    {review.size && <small className="pd-review-size">Size purchased: {review.size}</small>}
+                  </li>
+                ))}
+              </ul>
+            </>
+          ) : (
+            <div className="pd-reviews-empty">
+              <span className="pd-stars" aria-hidden="true">{[1,2,3,4,5].map((star) => <Star key={star} />)}</span>
+              <p>No reviews yet for this product.</p>
+              <small>Bought this jacket? Share your review with us on WhatsApp and we will add it here.</small>
+            </div>
+          )}
         </section>
         <section className="pd-related">
           <div className="pd-related-head">
