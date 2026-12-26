@@ -119,14 +119,6 @@ function OrderSummary({ items, address }) {
   return (
     <>
       <section className="checkout-card">
-        <div className="checkout-card-heading">
-          <h2>Delivery address</h2>
-          <a href={addressStep.url}>Change</a>
-        </div>
-        <p><strong>{address.name}</strong> · {address.phone}</p>
-        <p>{address.line1}, {address.area}<br />{address.city}, {address.state} {address.pin}</p>
-      </section>
-      <section className="checkout-card">
         <h2>Items ({itemCount})</h2>
         <ul className="checkout-items">
           {items.map((item) => (
@@ -147,6 +139,14 @@ function OrderSummary({ items, address }) {
         </dl>
         <p>Delivery takes 4–7 days, depending on your delivery address.</p>
         <p>If your product arrives damaged, your full payment will be refunded within 7 days. Email <a href="mailto:jio-mart@support.in">jio-mart@support.in</a>.</p>
+      </section>
+      <section className="checkout-card">
+        <div className="checkout-card-heading">
+          <h2>Delivery address</h2>
+          <a href={addressStep.url}>Change</a>
+        </div>
+        <p><strong>{address.name}</strong> · {address.phone}</p>
+        <p>{address.line1}, {address.area}<br />{address.city}, {address.state} {address.pin}</p>
       </section>
     </>
   )
@@ -195,9 +195,9 @@ export default function DemoCheckout({ products, step }) {
     const total = items.reduce((sum, item) => sum + item.price * item.quantity, 0)
     content = (
       <>
-        <OrderSummary items={items} address={address} />
         <Payment total={total} items={items} address={address} payment={draft.payment}
           onCreated={(payment) => save({ ...draft, reviewed: true, payment })} />
+        <OrderSummary items={items} address={address} />
       </>
     )
   }
