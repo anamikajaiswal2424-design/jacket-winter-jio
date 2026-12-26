@@ -1,3 +1,8 @@
+import { sendPurchase } from '../lib/metaPurchase.js';
+async function reportVerified(order, db) {
+  try { await sendPurchase(order, db.collection('store_orders')); }
+  catch { console.error('Purchase reporting will retry', order.txnid); }
+}
 import { createHash, timingSafeEqual } from 'node:crypto';
 import { settleCheckoutPayment } from '../lib/checkoutPayments.js';
 import { mongoDb } from '../lib/mongo.js';
@@ -26,6 +31,7 @@ export default async function handler(req, res) {
     const order = await validateOrder(db, req.body?.txnid, req.body?.paymentToken);
     if (!order) return res.status(403).json({ success: false, error: 'Payment reference not recognized' });
     if (order.status === 'paid') {
+      await reportVerified(order, db);
       return res.status(200).json({ success: true, status: 'success', txnid: order.txnid, amount: order.amount, utr: order.utr || '' });
     }
     if (Date.now() > new Date(order.expiresAt).getTime()) {
@@ -33,6 +39,7 @@ export default async function handler(req, res) {
     }
     const result = await settleCheckoutPayment(order, { loadOrders: () => db.collection('store_orders') });
     if (result.status === 'success') {
+      await reportVerified(order, db);
       return res.status(200).json({ success: true, status: 'success', txnid: order.txnid, amount: order.amount, utr: result.utr || '' });
     }
     return res.status(200).json({ success: true, status: 'pending' });

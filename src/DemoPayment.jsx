@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { PhonePeIcon, ScanQrIcon } from './PaymentIcons'
 import { trackPaymentInfo } from './paymentPixel'
 import { checkoutSteps, productsUrl, rupees } from './routes'
@@ -14,7 +14,38 @@ async function post(path, body) {
   return data
 }
 
-export default function Payment({ items, address, total, payment, onCreated }) {
+export default function Payment({ items, address, total, payment: saved, onCreated }) {
+  const payment = saved?.prepared ? null : saved
+  const preparation = useRef(null)
+  const [ready, setReady] = useState(saved)
+  const [preparing, setPreparing] = useState(!saved)
+  const launchTimer = useRef(null)
+
+  function prepare() {
+    if (!preparation.current) {
+      const cart = items.map(({ id, quantity, size }) => ({ id, quantity, size }))
+      preparation.current = post('initiate-payment', { address, cart }).catch(error => {
+        preparation.current = null
+        throw error
+      })
+    }
+    return preparation.current
+  }
+
+  useEffect(() => {
+    if (saved) return
+    let active = true
+    prepare().then(order => {
+      if (active && onCreated({ ...order, prepared: true })) setReady(order)
+    }).catch(error => {
+      if (active) setMessage(error.message)
+    }).finally(() => {
+      if (active) setPreparing(false)
+    })
+    return () => { active = false }
+  }, [])
+
+  useEffect(() => () => clearTimeout(launchTimer.current), [])
   const [method, setMethod] = useState(payment?.method ?? 'PhonePe')
   const [busy, setBusy] = useState(false)
   const [message, setMessage] = useState('')
@@ -34,7 +65,7 @@ export default function Payment({ items, address, total, payment, onCreated }) {
       } catch {
         if (active) setMessage('Verification is temporarily unavailable. If paid, do not pay again.')
       }
-      if (active) timer = setTimeout(check, 6000)
+      if (active) timer = setTimeout(check, 3000)
     }
     check()
     return () => { active = false; clearTimeout(timer) }
@@ -52,14 +83,27 @@ export default function Payment({ items, address, total, payment, onCreated }) {
     setBusy(true)
     setMessage('')
     try {
-      const cart = items.map(({ id, quantity, size }) => ({ id, quantity, size }))
-      const order = { ...await post('initiate-payment', { address, cart }), method }
+      const data = ready || await prepare()
+      if (Number(data.amount) !== total || data.expiresAt <= Date.now()) {
+        setMessage('Order changed or expired. Go back and confirm your address again.')
+        return
+      }
+      const order = { ...data, prepared: false, method }
       if (!onCreated(order)) return
       try { trackPaymentInfo(total) } catch { /* Analytics is optional. */ }
-      if (Number(order.amount) !== total || method === 'Scan QR') return
+      if (method === 'Scan QR') return
       const intent = method === 'PhonePe' ? order.phonepeIntent : order.paytmIntent
       const scheme = method === 'PhonePe' ? 'phonepe://' : 'paytmmp://'
-      if (intent?.startsWith(scheme)) window.location.assign(intent)
+      if (intent?.startsWith(scheme)) {
+        launchTimer.current = setTimeout(() => {
+          const link = document.createElement('a')
+          link.href = intent
+          link.rel = 'noopener'
+          document.body.appendChild(link)
+          link.click()
+          link.remove()
+        }, 50)
+      }
     } catch (error) { setMessage(error.message) }
     finally { setBusy(false) }
   }
@@ -95,7 +139,7 @@ export default function Payment({ items, address, total, payment, onCreated }) {
       </>}
     </> : <div className="checkout-actions checkout-fixed-actions">
       <a href={checkoutSteps[0].url}>Back</a>
-      <button className="checkout-next" disabled={busy} onClick={start}>{busy ? 'Preparing payment…' : (method === 'Scan QR' ? 'Show QR' : 'Open ' + method) + ' · ' + rupees.format(total)}</button>
+      <button className="checkout-next" disabled={busy || preparing} onClick={start}>{busy || preparing ? 'Preparing payment…' : (method === 'Scan QR' ? 'Show QR' : 'Open ' + method) + ' · ' + rupees.format(total)}</button>
     </div>}
     {message && <p role="status">{message}</p>}
 

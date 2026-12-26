@@ -1,3 +1,4 @@
+import { sendPurchase } from '../lib/metaPurchase.js'
 import { createHash, timingSafeEqual } from 'node:crypto'
 import { mongoDb } from '../lib/mongo.js'
 import { settleCheckoutPayment } from '../lib/checkoutPayments.js'
@@ -5,26 +6,37 @@ import { settleCheckoutPayment } from '../lib/checkoutPayments.js'
 const storefront = 'dailybasket-storefront'
 const digest = value => createHash('sha256').update(value).digest()
 
-async function report(order, orders, token) {
+async function report(order, orders) {
   const payment = await settleCheckoutPayment(order, { loadOrders: async () => orders })
   if (payment.status !== 'success') return
-  const event = {
-    event_name: 'Purchase',
-    event_id: storefront + '-' + order.txnid,
-    event_time: payment.eventTime,
-    action_source: 'website',
-    event_source_url: 'https://dailybasket-storefront-liart.vercel.app/mart/payment.php',
-    user_data: { ph: [digest('91' + order.address.phone).toString('hex')] },
-    custom_data: { currency: 'INR', value: order.amount, order_id: order.txnid },
+  await sendPurchase(order, orders)
+}
+
+// Each minute's worker overlaps the next one briefly. The sweep covers gaps.
+export async function watchReceipts(db, orders, duration = 63000) {
+  const stream = db.collection('transactions').watch([
+    { $match: {
+      operationType: { $in: ['insert', 'replace', 'update'] },
+      'fullDocument.source': 'paytm_listener',
+      'fullDocument.status': /^SUCCESS$/i,
+      'updateDescription.updatedFields.verifiedAt': { $exists: false },
+    } },
+  ], { fullDocument: 'updateLookup', maxAwaitTimeMS: 1000 })
+  const timer = setTimeout(() => stream.close().catch(() => {}), duration)
+  try {
+    for await (const change of stream) {
+      const receipt = change.fullDocument
+      const txnid = String(receipt.comment || receipt.remark || '')
+      if (!/^\d{5}$/.test(txnid)) continue
+      try {
+        const order = await orders.findOne({ storefront, txnid, metaPurchaseSentAt: { $exists: false } })
+        if (order) await report(order, orders)
+      } catch { console.error('Receipt will retry', txnid) }
+    }
+  } finally {
+    clearTimeout(timer)
+    await stream.close()
   }
-  const response = await fetch('https://graph.facebook.com/v25.0/1063264713385866/events', {
-    method: 'POST',
-    headers: { Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' },
-    body: JSON.stringify({ data: [event] }),
-    signal: AbortSignal.timeout(5000),
-  })
-  if (!response.ok || (await response.json()).events_received !== 1) throw new Error('Purchase event not accepted')
-  await orders.updateOne({ _id: order._id }, { $set: { metaPurchaseSentAt: new Date() } })
 }
 
 export default async function handler(req, res) {
@@ -34,7 +46,16 @@ export default async function handler(req, res) {
   if (!secret || !timingSafeEqual(digest(req.headers.authorization || ''), digest('Bearer ' + secret))) return res.status(401).end()
   const token = process.env.META_CAPI_ACCESS_TOKEN
   if (!token || process.env.VERCEL_ENV !== 'production') return res.status(503).json({ error: 'Purchase reporting is not configured' })
-  const orders = (await mongoDb()).collection('store_orders')
+  const db = await mongoDb()
+  const orders = db.collection('store_orders')
+  await Promise.all([
+    watchReceipts(db, orders).catch(() => console.error('Receipt stream unavailable; using scheduled checks')),
+    sweep(orders),
+  ])
+  return res.status(200).json({ success: true })
+}
+
+async function sweep(orders) {
   const deadline = Date.now() + 45000
   while (Date.now() < deadline) {
     const now = new Date()
@@ -46,8 +67,7 @@ export default async function handler(req, res) {
       sort: { metaNextCheck: 1, createdAt: 1 }, returnDocument: 'after', includeResultMetadata: false,
     })
     if (!order) break
-    try { await report(order, orders, token) }
+    try { await report(order, orders) }
     catch { console.error('Purchase reporting will retry', order.txnid) }
   }
-  return res.status(200).json({ success: true })
 }
