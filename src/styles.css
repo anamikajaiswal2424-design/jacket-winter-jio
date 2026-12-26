@@ -637,3 +637,24 @@ button {
 .pd-reviews-empty{text-align:center;padding:14px 8px 8px;color:#475569}
 .pd-reviews-empty p{font-weight:700;color:#12263a;margin:8px 0 4px}
 .pd-reviews-empty small{font-size:12.5px;color:#6b7a8d}
+
+.pd-rating-top{display:flex;gap:18px;align-items:center;border-bottom:1px solid #eef2f7;padding-bottom:14px}
+.pd-rating-score{text-align:center;display:flex;flex-direction:column;align-items:center;gap:3px;min-width:92px}
+.pd-rating-badge{background:#0a8a4b;color:#fff;font-size:24px;font-weight:800;border-radius:8px;padding:4px 12px;display:inline-flex;align-items:center;gap:5px}
+.pd-rating-badge svg{width:18px;height:18px;fill:#fff}
+.pd-rating-score strong{font-size:13.5px}
+.pd-rating-score small{color:#6b7a8d;font-size:12px}
+.pd-rating-bars{flex:1;display:grid;gap:6px}
+.pd-rating-row{display:grid;grid-template-columns:64px 1fr 28px;align-items:center;gap:8px;font-size:12.5px;color:#475569}
+.pd-rating-track{height:7px;background:#edf1f5;border-radius:99px;overflow:hidden;display:block}
+.pd-rating-fill{display:block;height:100%;border-radius:99px}
+.pd-rating-fill-5,.pd-rating-fill-4{background:#0a8a4b}
+.pd-rating-fill-3{background:#f5b301}
+.pd-rating-fill-2{background:#f97316}
+.pd-rating-fill-1{background:#ef4444}
+.pd-verified{color:#0a8a4b;font-weight:700;display:block}
+.pd-review-date{margin-left:auto;color:#94a3b8;font-size:12px}
+.pd-review-stars{display:flex;align-items:center;gap:8px;margin:10px 0 2px!important}
+.pd-review-stars .pd-star-filled{color:#0a8a4b;fill:#0a8a4b}
+.pd-review-avatar{background:#6d28a8;color:#fff}
+@media(max-width:420px){.pd-rating-top{gap:12px}.pd-rating-row{grid-template-columns:56px 1fr 24px}}
