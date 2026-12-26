@@ -153,11 +153,17 @@ export function ProductPage({ product, related, onAdd, onAddRelated, onBuy }) {
         <section className="pd-reviews" aria-label="Ratings and reviews">
           <h2>Ratings &amp; Reviews</h2>
           {(() => {
-            const reviews = Array.isArray(product.reviews) ? product.reviews : []
+            const realReviews = Array.isArray(product.reviews) ? product.reviews : []
+            const isSample = realReviews.length === 0
+            const reviews = isSample ? [
+              { name: 'Rahul Sharma', rating: 5, text: 'Really impressed with the quality. It looks exactly like the photo and feels premium. Totally satisfied with this purchase.', sample: true },
+              { name: 'Priya G', rating: 4, text: 'Product is exactly as shown in the pictures. Delivery was quick and packaging was super neat.', sample: true },
+            ] : realReviews
             const average = reviews.length ? reviews.reduce((sum, review) => sum + review.rating, 0) / reviews.length : 0
             const labels = [[5,'Very Good'],[4,'Good'],[3,'Ok-Ok'],[2,'Bad'],[1,'Very Bad']]
             return (
               <>
+                {isSample && <p className="pd-sample-note">Sample reviews — design preview only</p>}
                 <div className="pd-rating-top">
                   <div className="pd-rating-score">
                     <span className="pd-rating-badge">{reviews.length ? average.toFixed(1) : '0.0'} <Star aria-hidden="true" /></span>
@@ -186,7 +192,7 @@ export function ProductPage({ product, related, onAdd, onAddRelated, onBuy }) {
                           <span className="pd-review-avatar">{String(review.name ?? 'C').trim().split(/\s+/).map((part) => part.charAt(0)).slice(0,2).join('').toUpperCase()}</span>
                           <div>
                             <strong>{review.name}</strong>
-                            {review.verified && <small className="pd-verified">✓ Verified Purchase</small>}
+                            {review.sample ? <small className="pd-sample-tag">SAMPLE</small> : review.verified && <small className="pd-verified">✓ Verified Purchase</small>}
                           </div>
                           {review.date && <small className="pd-review-date">{review.date}</small>}
                         </div>

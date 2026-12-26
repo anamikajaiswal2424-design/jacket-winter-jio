@@ -658,3 +658,6 @@ button {
 .pd-review-stars .pd-star-filled{color:#0a8a4b;fill:#0a8a4b}
 .pd-review-avatar{background:#6d28a8;color:#fff}
 @media(max-width:420px){.pd-rating-top{gap:12px}.pd-rating-row{grid-template-columns:56px 1fr 24px}}
+
+.pd-sample-note{background:#fff7e6;border:1px dashed #f5b301;color:#8a6100;font-size:12.5px;font-weight:700;border-radius:8px;padding:7px 10px;margin:0 0 12px;text-align:center}
+.pd-sample-tag{background:#fff7e6;color:#8a6100;font-weight:800;font-size:10.5px;letter-spacing:.6px;border-radius:4px;padding:2px 6px;display:inline-block}
