@@ -47,6 +47,9 @@
   "functions": {
     "api/report-purchases.js": {
       "maxDuration": 60
+    },
+    "api/initiate-payment.js": {
+      "includeFiles": "src/reference/catalog.json"
     }
   }
 }
