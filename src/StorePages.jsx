@@ -112,14 +112,14 @@ export function ProductPage({ product, related, onAdd, onAddRelated, onBuy }) {
                       ))}
                     </tbody>
                   </table>
-                  <p>Fit thoda loose chahiye to ek size bada lein.</p>
+                  <p>For a loose fit, choose one size bigger.</p>
                 </details>
               </div>
             )}
             <ul className="pd-trust">
-              <li><span className="pd-trust-icon"><Truck aria-hidden="true" /></span><strong>Free Delivery</strong><small>4–7 din me delivery</small></li>
+              <li><span className="pd-trust-icon"><Truck aria-hidden="true" /></span><strong>Free Delivery</strong><small>Delivery in 4–7 days</small></li>
               <li><span className="pd-trust-icon"><ShieldCheck aria-hidden="true" /></span><strong>Secure UPI Payment</strong><small>PhonePe / Paytm / QR</small></li>
-              <li><span className="pd-trust-icon"><RotateCcw aria-hidden="true" /></span><strong>Easy Returns</strong><small>Damaged par full refund</small></li>
+              <li><span className="pd-trust-icon"><RotateCcw aria-hidden="true" /></span><strong>Easy Returns</strong><small>Full refund if damaged</small></li>
             </ul>
             <form className="pd-buy" onSubmit={(event) => { event.preventDefault(); onAdd(product.id, quantity, size) }}>
               <div className="pd-buy-price" aria-live="polite"><strong>{rupees.format(product.price * quantity)}</strong><del>{rupees.format(product.mrp * quantity)}</del></div>
